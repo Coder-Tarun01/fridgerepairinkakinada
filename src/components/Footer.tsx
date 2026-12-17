@@ -1,9 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
 import { SERVICE_COVERAGE_LABEL } from "@/data/kakinada";
 import { SITE_CONFIG, buildServiceBookingMessage, buildWhatsAppUrl } from "@/config/site";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+
+const PARTNER_BACKLINKS = [
+  {
+    label: "Washing Machine Repair in Kakinada",
+    href: "https://washingmachinerepairinkakinada.taruninti.in/",
+  },
+  {
+    label: "AC Repair in Kakinada",
+    href: "https://acrepairkakinada.taruninti.in/",
+  },
+];
 
 const SERVICE_LINKS = [
   {
@@ -112,6 +123,25 @@ export function Footer() {
             <p className="mt-3 text-xs font-semibold text-sky-300">
               60-Min Doorstep Arrival • 7 Days a Week
             </p>
+
+            <h4 className="mt-6 text-xs font-bold uppercase tracking-wider text-white">
+              Our Other Kakinada Services
+            </h4>
+            <ul className="mt-2.5 space-y-2 text-sm">
+              {PARTNER_BACKLINKS.map((site) => (
+                <li key={site.href}>
+                  <a
+                    href={site.href}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-1.5 text-slate-300 transition-colors duration-300 hover:text-sky-300"
+                  >
+                    <span>{site.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

@@ -30,6 +30,10 @@ const SERVICE_LINKS = [
     href: "/double-door-fridge-repair-kakinada",
   },
   {
+    label: "Fridge Repair Blog & Guides",
+    href: "/blog",
+  },
+  {
     label: "Book Doorstep Fridge Service / Contact",
     href: "/contact",
   },

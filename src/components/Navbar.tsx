@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: "Single Door", href: "/single-door-fridge-repair-kakinada" },
   { label: "Double Door", href: "/double-door-fridge-repair-kakinada" },
   { label: "Side-by-Side", href: "/side-by-side-refrigerator-repair-kakinada" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 

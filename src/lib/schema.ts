@@ -123,3 +123,42 @@ export function buildBreadcrumbSchema(items: { name: string; path: string }[]) {
     })),
   };
 }
+
+export function buildBlogPostSchema(
+  post: {
+    title: string;
+    excerpt: string;
+    author: string;
+    date: string;
+    updatedAt?: string;
+    category: string;
+  },
+  path: string
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    dateModified: post.updatedAt ?? post.date,
+    articleSection: post.category,
+    image: SITE_CONFIG.logoUrl,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_CONFIG.domain}${path}`,
+    },
+    author: {
+      "@type": "Organization",
+      name: post.author,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_CONFIG.brandName,
+      logo: {
+        "@type": "ImageObject",
+        url: SITE_CONFIG.logoUrl,
+      },
+    },
+  };
+}

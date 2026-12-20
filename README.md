@@ -62,5 +62,5 @@ Add the following variables in **Vercel Project Settings → Environment Variabl
 
 1. Open `/admin/blog` on your deployed site (or locally at `http://localhost:3000/admin/blog`).
 2. Unlock with your `BLOG_ADMIN_SECRET` passphrase.
-3. Create a new post, select an existing post from the sidebar to edit it, or click **Delete** to remove a post from GitHub (with confirmation).
+3. Create a new post, select an existing post from the sidebar to edit it, upload images or videos (`public/media/blog/`, max 4 MB per file to fit Vercel's serverless body limit; video Markdown renders as an HTML5 `<video>` player), or click **Delete** to remove a post from GitHub (with confirmation).
 4. Submit to commit the Markdown file directly to `main`. Vercel detects the push and automatically rebuilds and redeploys `/blog` and `/blog/<slug>`.

@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ExternalLink,
   Eye,
+  EyeOff,
   FileText,
   GitBranch,
   KeyRound,
@@ -28,6 +29,7 @@ import {
   slugifyTitle,
 } from "@/lib/blog-shared";
 import { MarkdownContent } from "@/components/MarkdownContent";
+import { BlogMediaUploader } from "@/components/BlogMediaUploader";
 
 interface RepoPostItem {
   slug: string;
@@ -69,6 +71,7 @@ const SESSION_KEY = "kfc_blog_admin_secret";
 
 export function BlogAdminClient() {
   const [secretInput, setSecretInput] = useState("");
+  const [showSecret, setShowSecret] = useState(false);
   const [adminSecret, setAdminSecret] = useState<string | null>(null);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -176,12 +179,14 @@ export function BlogAdminClient() {
     if (ok) {
       setAdminSecret(trimmed);
       setSecretInput("");
+      setShowSecret(false);
       window.sessionStorage.setItem(SESSION_KEY, trimmed);
     }
   }
 
   function handleLock() {
     setAdminSecret(null);
+    setShowSecret(false);
     setPosts([]);
     setRepoMeta(null);
     setAuthError(null);
@@ -328,6 +333,32 @@ export function BlogAdminClient() {
     }
   }
 
+  function handleInsertMediaMarkdown(snippet: string) {
+    const textarea = textareaRef.current;
+    if (!textarea || editorTab !== "write") {
+      setContent((prev) => {
+        const trimmedEnd = prev.trimEnd();
+        return trimmedEnd ? `${trimmedEnd}\n\n${snippet}\n` : `${snippet}\n`;
+      });
+      return;
+    }
+
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const before = content.slice(0, start);
+    const after = content.slice(end);
+    const prefix = before.length === 0 ? "" : before.endsWith("\n\n") ? "" : before.endsWith("\n") ? "\n" : "\n\n";
+    const suffix = after.length === 0 ? "\n" : after.startsWith("\n\n") ? "" : after.startsWith("\n") ? "\n" : "\n\n";
+    const inserted = `${prefix}${snippet}${suffix}`;
+    setContent(`${before}${inserted}${after}`);
+
+    requestAnimationFrame(() => {
+      textarea.focus();
+      const cursor = start + inserted.length;
+      textarea.setSelectionRange(cursor, cursor);
+    });
+  }
+
   function insertSnippet(before: string, after = "", placeholder = "") {
     const textarea = textareaRef.current;
     if (!textarea) {
@@ -458,15 +489,30 @@ export function BlogAdminClient() {
               >
                 Admin Passphrase
               </label>
-              <input
-                id="admin-secret-input"
-                type="password"
-                autoComplete="current-password"
-                value={secretInput}
-                onChange={(e) => setSecretInput(e.target.value)}
-                placeholder="Enter BLOG_ADMIN_SECRET"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] shadow-xs outline-none transition focus:border-[#0284C7] focus:ring-2 focus:ring-sky-100"
-              />
+              <div className="relative mt-1.5">
+                <input
+                  id="admin-secret-input"
+                  type={showSecret ? "text" : "password"}
+                  autoComplete="current-password"
+                  value={secretInput}
+                  onChange={(e) => setSecretInput(e.target.value)}
+                  placeholder="Enter BLOG_ADMIN_SECRET"
+                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-3.5 pr-10 text-sm text-[#0F172A] shadow-xs outline-none transition focus:border-[#0284C7] focus:ring-2 focus:ring-sky-100"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowSecret((prev) => !prev)}
+                  aria-label={showSecret ? "Hide passphrase" : "Show passphrase"}
+                  aria-pressed={showSecret}
+                  className="absolute inset-y-0 right-0 flex items-center justify-center rounded-r-xl px-3 text-slate-500 transition hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]"
+                >
+                  {showSecret ? (
+                    <EyeOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
             </div>
 
             {authError ? (
@@ -923,6 +969,11 @@ export function BlogAdminClient() {
                   />
                 </div>
               </div>
+
+              <BlogMediaUploader
+                adminSecret={adminSecret}
+                onInsertMarkdown={handleInsertMediaMarkdown}
+              />
 
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">

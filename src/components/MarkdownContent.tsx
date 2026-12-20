@@ -1,5 +1,6 @@
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { isVideoMediaUrl } from "@/lib/media-shared";
 
 const MARKDOWN_COMPONENTS: Components = {
   h1: ({ children }) => (
@@ -94,15 +95,42 @@ const MARKDOWN_COMPONENTS: Components = {
   ),
   th: ({ children }) => <th className="px-4 py-3">{children}</th>,
   td: ({ children }) => <td className="px-4 py-3 align-top">{children}</td>,
-  img: ({ src, alt }) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src ?? ""}
-      alt={alt ?? ""}
-      loading="lazy"
-      className="my-6 max-h-[520px] w-full rounded-2xl border border-slate-200 object-cover shadow-xs"
-    />
-  ),
+  img: ({ src, alt }) => {
+    const mediaSrc = typeof src === "string" ? src : "";
+    if (!mediaSrc) return null;
+
+    if (isVideoMediaUrl(mediaSrc)) {
+      return (
+        <figure className="my-6">
+          <video
+            src={mediaSrc}
+            controls
+            playsInline
+            preload="metadata"
+            aria-label={alt ?? "Blog video"}
+            className="max-h-[520px] w-full rounded-2xl border border-slate-200 bg-black shadow-xs"
+          >
+            Your browser does not support embedded video playback.
+          </video>
+          {alt ? (
+            <figcaption className="mt-2 text-center text-xs font-medium text-slate-500">
+              {alt}
+            </figcaption>
+          ) : null}
+        </figure>
+      );
+    }
+
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={mediaSrc}
+        alt={alt ?? ""}
+        loading="lazy"
+        className="my-6 max-h-[520px] w-full rounded-2xl border border-slate-200 object-cover shadow-xs"
+      />
+    );
+  },
 };
 
 export function MarkdownContent({ content }: { content: string }) {

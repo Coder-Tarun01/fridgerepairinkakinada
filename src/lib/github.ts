@@ -31,6 +31,7 @@ export interface GitHubContentEntry {
   name: string;
   path: string;
   sha: string;
+  size?: number;
   type: "file" | "dir" | string;
   html_url?: string;
 }
@@ -146,12 +147,14 @@ async function parseErrorMessage(response: Response): Promise<string | undefined
   }
 }
 
-export async function listRepoMarkdownFiles(
-  config: GitHubConfig
+export async function listRepoFilesInDir(
+  config: GitHubConfig,
+  dirPath: string
 ): Promise<GitHubContentEntry[]> {
+  const cleanDir = dirPath.replace(/^\/+|\/+$/g, "");
   const url = `${GITHUB_API_BASE}/repos/${encodeURIComponent(config.owner)}/${encodeURIComponent(
     config.repo
-  )}/contents/${encodeGitHubPath(config.contentDir)}?ref=${encodeURIComponent(config.branch)}`;
+  )}/contents/${encodeGitHubPath(cleanDir)}?ref=${encodeURIComponent(config.branch)}`;
 
   const response = await fetch(url, {
     method: "GET",
@@ -176,9 +179,14 @@ export async function listRepoMarkdownFiles(
     return [];
   }
 
-  return (payload as GitHubContentEntry[]).filter(
-    (entry) => entry.type === "file" && entry.name.endsWith(".md")
-  );
+  return (payload as GitHubContentEntry[]).filter((entry) => entry.type === "file");
+}
+
+export async function listRepoMarkdownFiles(
+  config: GitHubConfig
+): Promise<GitHubContentEntry[]> {
+  const files = await listRepoFilesInDir(config, config.contentDir);
+  return files.filter((entry) => entry.name.endsWith(".md"));
 }
 
 export async function getRepoFile(
@@ -229,11 +237,44 @@ export async function upsertRepoFile(
     sha?: string;
   }
 ): Promise<GitHubUpsertResult> {
+  const encodedContent = Buffer.from(params.content, "utf8").toString("base64");
+  return upsertRepoBase64File(config, {
+    path: params.path,
+    contentBase64: encodedContent,
+    message: params.message,
+    sha: params.sha,
+  });
+}
+
+export async function upsertRepoBinaryFile(
+  config: GitHubConfig,
+  params: {
+    path: string;
+    bytes: Buffer;
+    message: string;
+    sha?: string;
+  }
+): Promise<GitHubUpsertResult> {
+  return upsertRepoBase64File(config, {
+    path: params.path,
+    contentBase64: params.bytes.toString("base64"),
+    message: params.message,
+    sha: params.sha,
+  });
+}
+
+async function upsertRepoBase64File(
+  config: GitHubConfig,
+  params: {
+    path: string;
+    contentBase64: string;
+    message: string;
+    sha?: string;
+  }
+): Promise<GitHubUpsertResult> {
   const url = `${GITHUB_API_BASE}/repos/${encodeURIComponent(config.owner)}/${encodeURIComponent(
     config.repo
   )}/contents/${encodeGitHubPath(params.path)}`;
-
-  const encodedContent = Buffer.from(params.content, "utf8").toString("base64");
 
   const body: {
     message: string;
@@ -242,7 +283,7 @@ export async function upsertRepoFile(
     sha?: string;
   } = {
     message: params.message,
-    content: encodedContent,
+    content: params.contentBase64,
     branch: config.branch,
   };
 

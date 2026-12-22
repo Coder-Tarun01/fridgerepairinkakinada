@@ -5,12 +5,17 @@ import {
   requireAdmin,
   validatePostBody,
 } from "@/lib/blog-api";
-import { isValidSlug, parseBlogMarkdown } from "@/lib/blog-shared";
+import {
+  isValidSlug,
+  parseBlogMarkdown,
+  serializeBlogMarkdown,
+} from "@/lib/blog-shared";
 import {
   buildRepoPostPath,
   deleteRepoFile,
   getGitHubConfig,
   getRepoFile,
+  upsertRepoFile,
 } from "@/lib/github";
 
 export const runtime = "nodejs";
@@ -73,9 +78,119 @@ export async function PUT(
     return jsonResponse({ error: "Invalid JSON payload." }, 400);
   }
 
+  const rawRecord =
+    body && typeof body === "object" ? (body as Record<string, unknown>) : {};
+  const requestedNewSlug =
+    typeof rawRecord.newSlug === "string"
+      ? rawRecord.newSlug.trim().toLowerCase()
+      : "";
+
   const validated = validatePostBody(body, slug);
   if (!validated.ok) {
     return jsonResponse({ error: validated.error }, 400);
+  }
+
+  if (requestedNewSlug && requestedNewSlug !== slug) {
+    if (!isValidSlug(requestedNewSlug)) {
+      return jsonResponse(
+        {
+          error:
+            "New slug must contain only lowercase letters, numbers, and single hyphens.",
+        },
+        400
+      );
+    }
+
+    try {
+      const config = getGitHubConfig();
+      const oldPath = buildRepoPostPath(config, slug);
+      const newPath = buildRepoPostPath(config, requestedNewSlug);
+
+      const oldFile = await getRepoFile(config, oldPath);
+      if (!oldFile) {
+        return jsonResponse(
+          { error: "Original post not found in repository." },
+          404
+        );
+      }
+
+      if (
+        validated.data.expectedSha &&
+        validated.data.expectedSha !== oldFile.sha
+      ) {
+        return jsonResponse(
+          {
+            error:
+              "This post was modified on GitHub since you opened it. Reload the post and try saving again.",
+          },
+          409
+        );
+      }
+
+      const targetExisting = await getRepoFile(config, newPath);
+      if (targetExisting) {
+        return jsonResponse(
+          {
+            error: `A post with slug "${requestedNewSlug}" already exists. Choose a different slug.`,
+          },
+          409
+        );
+      }
+
+      const existingParsed = parseBlogMarkdown(oldFile.content, slug);
+      const markdown = serializeBlogMarkdown({
+        title: validated.data.title,
+        slug: requestedNewSlug,
+        content: validated.data.content,
+        excerpt: validated.data.excerpt,
+        category: validated.data.category,
+        author: validated.data.author,
+        date: existingParsed.date,
+        updatedAt: new Date().toISOString(),
+      });
+
+      const safeTitle = validated.data.title.replace(/[\r\n]+/g, " ").slice(0, 80);
+      const created = await upsertRepoFile(config, {
+        path: newPath,
+        content: markdown,
+        message: `blog: rename "${slug}" to "${requestedNewSlug}" ("${safeTitle}")`,
+      });
+
+      try {
+        await deleteRepoFile(config, {
+          path: oldPath,
+          message: `blog: remove old slug "${slug}" after rename to "${requestedNewSlug}"`,
+          sha: oldFile.sha,
+        });
+      } catch (deleteError) {
+        console.error(
+          "[blog-api] Renamed post created, failed deleting old file:",
+          deleteError instanceof Error ? deleteError.message : "unknown"
+        );
+        return jsonResponse(
+          {
+            error: `Created "${requestedNewSlug}.md", but failed to remove old "${slug}.md" from GitHub. Please delete "${slug}.md" manually from the post list.`,
+          },
+          502
+        );
+      }
+
+      return jsonResponse({
+        status: "ok",
+        action: "updated",
+        renamedFrom: slug,
+        slug: requestedNewSlug,
+        path: created.path,
+        branch: config.branch,
+        sha: created.sha,
+        fileUrl: created.fileUrl,
+        commitSha: created.commitSha,
+        commitUrl: created.commitUrl,
+        message: `Post renamed from "${slug}" to "${requestedNewSlug}" and updated on GitHub. Vercel will automatically rebuild and redeploy.`,
+      });
+    } catch (error) {
+      return handleApiError(error);
+    }
   }
 
   try {

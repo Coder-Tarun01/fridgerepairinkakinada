@@ -14,10 +14,13 @@ import {
   Loader2,
   Lock,
   PenLine,
+  Pencil,
   Plus,
   RefreshCw,
+  RotateCcw,
   Send,
   Trash2,
+  X,
 } from "lucide-react";
 import {
   DEFAULT_BLOG_AUTHOR,
@@ -67,6 +70,15 @@ interface DeleteTarget {
   sha?: string;
 }
 
+interface PostSnapshot {
+  title: string;
+  slug: string;
+  category: string;
+  author: string;
+  excerpt: string;
+  content: string;
+}
+
 const SESSION_KEY = "kfc_blog_admin_secret";
 
 export function BlogAdminClient() {
@@ -84,6 +96,8 @@ export function BlogAdminClient() {
   // Editor state
   const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [editingSha, setEditingSha] = useState<string | undefined>(undefined);
+  const [originalSnapshot, setOriginalSnapshot] = useState<PostSnapshot | null>(null);
+  const [allowSlugRename, setAllowSlugRename] = useState(false);
   const [title, setTitle] = useState("");
   const [slug, setSlug] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
@@ -200,6 +214,8 @@ export function BlogAdminClient() {
   function resetForm() {
     setEditingSlug(null);
     setEditingSha(undefined);
+    setOriginalSnapshot(null);
+    setAllowSlugRename(false);
     setTitle("");
     setSlug("");
     setSlugTouched(false);
@@ -209,6 +225,19 @@ export function BlogAdminClient() {
     setContent("");
     setEditorTab("write");
     setFormError(null);
+  }
+
+  function handleDiscardChanges() {
+    if (!originalSnapshot) return;
+    setTitle(originalSnapshot.title);
+    setSlug(originalSnapshot.slug);
+    setCategory(originalSnapshot.category);
+    setAuthor(originalSnapshot.author);
+    setExcerpt(originalSnapshot.excerpt);
+    setContent(originalSnapshot.content);
+    setAllowSlugRename(false);
+    setFormError(null);
+    setEditorTab("write");
   }
 
   function handleNewPost() {
@@ -264,6 +293,15 @@ export function BlogAdminClient() {
 
       setEditingSlug(data.post.slug);
       setEditingSha(data.post.sha);
+      setAllowSlugRename(false);
+      setOriginalSnapshot({
+        title: data.post.title,
+        slug: data.post.slug,
+        category: data.post.category,
+        author: data.post.author,
+        excerpt: data.post.excerpt,
+        content: data.post.content,
+      });
       setTitle(data.post.title);
       setSlug(data.post.slug);
       setSlugTouched(true);
@@ -385,7 +423,10 @@ export function BlogAdminClient() {
     if (!adminSecret) return;
 
     const cleanTitle = title.trim();
-    const cleanSlug = (editingSlug ?? slug).trim().toLowerCase();
+    const cleanSlug =
+      editingSlug && !allowSlugRename
+        ? editingSlug
+        : slug.trim().toLowerCase();
     const cleanContent = content.trim();
 
     if (!cleanTitle) {
@@ -421,7 +462,10 @@ export function BlogAdminClient() {
         },
         body: JSON.stringify({
           title: cleanTitle,
-          slug: cleanSlug,
+          slug: editingSlug ?? cleanSlug,
+          ...(editingSlug && allowSlugRename && cleanSlug !== editingSlug
+            ? { newSlug: cleanSlug }
+            : {}),
           content: cleanContent,
           excerpt: excerpt.trim() || undefined,
           category: category.trim() || DEFAULT_BLOG_CATEGORY,
@@ -455,6 +499,16 @@ export function BlogAdminClient() {
       setPublishResult(result);
       setEditingSlug(result.slug);
       setEditingSha(data.sha);
+      setSlug(result.slug);
+      setAllowSlugRename(false);
+      setOriginalSnapshot({
+        title: cleanTitle,
+        slug: result.slug,
+        category: category.trim() || DEFAULT_BLOG_CATEGORY,
+        author: author.trim() || DEFAULT_BLOG_AUTHOR,
+        excerpt: excerpt.trim(),
+        content: cleanContent,
+      });
       await fetchPostsWithSecret(adminSecret);
     } catch {
       setFormError("Network error while submitting the post.");
@@ -464,6 +518,16 @@ export function BlogAdminClient() {
   }
 
   const slugValid = slug.length === 0 ? true : isValidSlug(slug);
+  const hasUnsavedChanges = Boolean(
+    editingSlug &&
+      originalSnapshot &&
+      (title !== originalSnapshot.title ||
+        slug !== originalSnapshot.slug ||
+        category !== originalSnapshot.category ||
+        author !== originalSnapshot.author ||
+        excerpt !== originalSnapshot.excerpt ||
+        content !== originalSnapshot.content)
+  );
 
   if (!adminSecret) {
     return (
@@ -669,26 +733,42 @@ export function BlogAdminClient() {
                           <span className="shrink-0">{formatBlogDate(post.date)}</span>
                         </div>
                       </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setDeleteTarget({
-                            slug: post.slug,
-                            title: post.title,
-                            sha: post.sha,
-                          })
-                        }
-                        disabled={isDeleting || submitting}
-                        aria-label={`Delete ${post.title}`}
-                        title="Delete post"
-                        className="flex shrink-0 items-center justify-center rounded-r-xl px-2.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
-                      >
-                        {isDeleting ? (
-                          <Loader2 className="h-4 w-4 animate-spin text-red-600" aria-hidden="true" />
-                        ) : (
-                          <Trash2 className="h-4 w-4" aria-hidden="true" />
-                        )}
-                      </button>
+                      <div className="flex shrink-0 items-center border-l border-slate-100">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectPost(post.slug)}
+                          disabled={isLoading || isDeleting || submitting}
+                          aria-label={`Edit ${post.title}`}
+                          title="Edit post"
+                          className={`flex h-full items-center justify-center px-2.5 transition disabled:opacity-50 ${
+                            isSelected
+                              ? "bg-sky-100 text-[#0369A1]"
+                              : "text-slate-500 hover:bg-sky-50 hover:text-[#0369A1]"
+                          }`}
+                        >
+                          <Pencil className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setDeleteTarget({
+                              slug: post.slug,
+                              title: post.title,
+                              sha: post.sha,
+                            })
+                          }
+                          disabled={isDeleting || submitting}
+                          aria-label={`Delete ${post.title}`}
+                          title="Delete post"
+                          className="flex h-full items-center justify-center rounded-r-xl px-2.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                        >
+                          {isDeleting ? (
+                            <Loader2 className="h-4 w-4 animate-spin text-red-600" aria-hidden="true" />
+                          ) : (
+                            <Trash2 className="h-4 w-4" aria-hidden="true" />
+                          )}
+                        </button>
+                      </div>
                     </li>
                   );
                 })}
@@ -716,10 +796,39 @@ export function BlogAdminClient() {
                 </p>
               </div>
               {editingSlug ? (
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-800 ring-1 ring-amber-200">
-                    Update Mode
+                    {hasUnsavedChanges ? "Unsaved Changes" : "Editing"}
                   </span>
+                  <Link
+                    href={`/blog/${editingSlug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
+                  >
+                    <span>View Live</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                  {hasUnsavedChanges ? (
+                    <button
+                      type="button"
+                      onClick={handleDiscardChanges}
+                      disabled={submitting}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Discard</span>
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={handleNewPost}
+                    disabled={submitting}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Cancel</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() =>
@@ -886,19 +995,37 @@ export function BlogAdminClient() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="blog-slug" className="block text-sm font-bold text-slate-800">
-                    Slug <span className="text-red-600">*</span>
-                  </label>
+                  <div className="flex items-center justify-between gap-2">
+                    <label htmlFor="blog-slug" className="block text-sm font-bold text-slate-800">
+                      Slug <span className="text-red-600">*</span>
+                    </label>
+                    {editingSlug ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (allowSlugRename) {
+                            setSlug(editingSlug);
+                            setAllowSlugRename(false);
+                          } else {
+                            setAllowSlugRename(true);
+                          }
+                        }}
+                        className="text-xs font-bold text-[#0369A1] hover:underline"
+                      >
+                        {allowSlugRename ? "Keep original slug" : "Rename slug"}
+                      </button>
+                    ) : null}
+                  </div>
                   <input
                     id="blog-slug"
                     type="text"
                     required
-                    readOnly={Boolean(editingSlug)}
+                    readOnly={Boolean(editingSlug && !allowSlugRename)}
                     value={slug}
                     onChange={(e) => handleSlugChange(e.target.value)}
                     placeholder="fridge-not-cooling-summer-tips"
                     className={`mt-1.5 w-full rounded-xl border px-3.5 py-2.5 font-mono text-sm shadow-xs outline-none transition ${
-                      editingSlug
+                      editingSlug && !allowSlugRename
                         ? "cursor-not-allowed border-slate-200 bg-slate-50 text-slate-600"
                         : slugValid
                           ? "border-slate-300 bg-white text-[#0F172A] focus:border-[#0284C7] focus:ring-2 focus:ring-sky-100"
@@ -906,11 +1033,15 @@ export function BlogAdminClient() {
                     }`}
                   />
                   <p className="mt-1 text-xs text-slate-500">
-                    {editingSlug
-                      ? "Slug is locked while updating an existing file. Click New Post to create a new slug."
-                      : slugValid
-                        ? `URL: /blog/${slug || "your-post-slug"}`
-                        : "Use lowercase letters, numbers, and single hyphens only."}
+                    {editingSlug && !allowSlugRename
+                      ? `URL: /blog/${editingSlug} — click "Rename slug" to change the file name & URL.`
+                      : editingSlug && allowSlugRename && slug !== editingSlug
+                        ? slugValid
+                          ? `Will rename ${editingSlug}.md → ${slug}.md on save.`
+                          : "Use lowercase letters, numbers, and single hyphens only."
+                        : slugValid
+                          ? `URL: /blog/${slug || "your-post-slug"}`
+                          : "Use lowercase letters, numbers, and single hyphens only."}
                   </p>
                 </div>
 
@@ -1101,7 +1232,7 @@ export function BlogAdminClient() {
                 ) : (
                   <>
                     <Send className="h-4 w-4 text-sky-400" aria-hidden="true" />
-                    <span>{editingSlug ? "Update Post on GitHub" : "Publish Post to GitHub"}</span>
+                    <span>{editingSlug ? "Save Changes" : "Publish Post to GitHub"}</span>
                   </>
                 )}
               </button>

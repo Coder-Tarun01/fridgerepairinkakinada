@@ -6,6 +6,7 @@ import {
   MAX_CONTENT_LENGTH,
   MAX_EXCERPT_LENGTH,
   MAX_TITLE_LENGTH,
+  isValidDateString,
   isValidSlug,
   parseBlogMarkdown,
   serializeBlogMarkdown,
@@ -123,7 +124,14 @@ export function validatePostBody(
     return { ok: false, error: "Author must be 80 characters or fewer." };
   }
 
-  const date = typeof record.date === "string" ? record.date.trim() : undefined;
+  const rawDate = typeof record.date === "string" ? record.date.trim() : "";
+  if (rawDate && !isValidDateString(rawDate)) {
+    return {
+      ok: false,
+      error: "Published date must be a valid date (YYYY-MM-DD).",
+    };
+  }
+  const date = rawDate || undefined;
   const expectedSha =
     typeof record.expectedSha === "string" && record.expectedSha.trim().length > 0
       ? record.expectedSha.trim()
@@ -168,7 +176,7 @@ export async function publishBlogPost(
 
   if (existing) {
     const existingParsed = parseBlogMarkdown(existing.content, data.slug);
-    originalDate = existingParsed.date;
+    originalDate = data.date || existingParsed.date;
     updatedAt = new Date().toISOString();
   }
 

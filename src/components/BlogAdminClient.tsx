@@ -30,6 +30,7 @@ import {
   formatBlogDate,
   isValidSlug,
   slugifyTitle,
+  toDateInputValue,
 } from "@/lib/blog-shared";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { BlogMediaUploader } from "@/components/BlogMediaUploader";
@@ -73,6 +74,7 @@ interface DeleteTarget {
 interface PostSnapshot {
   title: string;
   slug: string;
+  date: string;
   category: string;
   author: string;
   excerpt: string;
@@ -101,6 +103,7 @@ export function BlogAdminClient() {
   const [title, setTitle] = useState("");
   const [slug, setSlug] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
+  const [publishedDate, setPublishedDate] = useState(() => toDateInputValue());
   const [category, setCategory] = useState(DEFAULT_BLOG_CATEGORY);
   const [author, setAuthor] = useState(DEFAULT_BLOG_AUTHOR);
   const [excerpt, setExcerpt] = useState("");
@@ -219,6 +222,7 @@ export function BlogAdminClient() {
     setTitle("");
     setSlug("");
     setSlugTouched(false);
+    setPublishedDate(toDateInputValue());
     setCategory(DEFAULT_BLOG_CATEGORY);
     setAuthor(DEFAULT_BLOG_AUTHOR);
     setExcerpt("");
@@ -231,6 +235,7 @@ export function BlogAdminClient() {
     if (!originalSnapshot) return;
     setTitle(originalSnapshot.title);
     setSlug(originalSnapshot.slug);
+    setPublishedDate(originalSnapshot.date);
     setCategory(originalSnapshot.category);
     setAuthor(originalSnapshot.author);
     setExcerpt(originalSnapshot.excerpt);
@@ -277,6 +282,7 @@ export function BlogAdminClient() {
         post?: {
           title: string;
           slug: string;
+          date: string;
           content: string;
           excerpt: string;
           category: string;
@@ -291,12 +297,14 @@ export function BlogAdminClient() {
         return;
       }
 
+      const postDate = toDateInputValue(data.post.date);
       setEditingSlug(data.post.slug);
       setEditingSha(data.post.sha);
       setAllowSlugRename(false);
       setOriginalSnapshot({
         title: data.post.title,
         slug: data.post.slug,
+        date: postDate,
         category: data.post.category,
         author: data.post.author,
         excerpt: data.post.excerpt,
@@ -305,6 +313,7 @@ export function BlogAdminClient() {
       setTitle(data.post.title);
       setSlug(data.post.slug);
       setSlugTouched(true);
+      setPublishedDate(postDate);
       setCategory(data.post.category);
       setAuthor(data.post.author);
       setExcerpt(data.post.excerpt);
@@ -467,6 +476,7 @@ export function BlogAdminClient() {
             ? { newSlug: cleanSlug }
             : {}),
           content: cleanContent,
+          date: publishedDate || undefined,
           excerpt: excerpt.trim() || undefined,
           category: category.trim() || DEFAULT_BLOG_CATEGORY,
           author: author.trim() || DEFAULT_BLOG_AUTHOR,
@@ -501,14 +511,17 @@ export function BlogAdminClient() {
       setEditingSha(data.sha);
       setSlug(result.slug);
       setAllowSlugRename(false);
+      const savedDate = publishedDate || toDateInputValue();
       setOriginalSnapshot({
         title: cleanTitle,
         slug: result.slug,
+        date: savedDate,
         category: category.trim() || DEFAULT_BLOG_CATEGORY,
         author: author.trim() || DEFAULT_BLOG_AUTHOR,
         excerpt: excerpt.trim(),
         content: cleanContent,
       });
+      setPublishedDate(savedDate);
       await fetchPostsWithSecret(adminSecret);
     } catch {
       setFormError("Network error while submitting the post.");
@@ -523,6 +536,7 @@ export function BlogAdminClient() {
       originalSnapshot &&
       (title !== originalSnapshot.title ||
         slug !== originalSnapshot.slug ||
+        publishedDate !== originalSnapshot.date ||
         category !== originalSnapshot.category ||
         author !== originalSnapshot.author ||
         excerpt !== originalSnapshot.excerpt ||
@@ -1046,6 +1060,25 @@ export function BlogAdminClient() {
                 </div>
 
                 <div>
+                  <label htmlFor="blog-date" className="block text-sm font-bold text-slate-800">
+                    Published Date <span className="text-red-600">*</span>
+                  </label>
+                  <input
+                    id="blog-date"
+                    type="date"
+                    required
+                    value={publishedDate}
+                    onChange={(e) => setPublishedDate(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] shadow-xs outline-none transition focus:border-[#0284C7] focus:ring-2 focus:ring-sky-100"
+                  />
+                  <p className="mt-1 text-xs text-slate-500">
+                    Shown on the blog listing and post page (UTC date).
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
                   <label htmlFor="blog-category" className="block text-sm font-bold text-slate-800">
                     Category
                   </label>
@@ -1059,9 +1092,7 @@ export function BlogAdminClient() {
                     className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] shadow-xs outline-none transition focus:border-[#0284C7] focus:ring-2 focus:ring-sky-100"
                   />
                 </div>
-              </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="blog-author" className="block text-sm font-bold text-slate-800">
                     Author
@@ -1076,29 +1107,29 @@ export function BlogAdminClient() {
                     className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] shadow-xs outline-none transition focus:border-[#0284C7] focus:ring-2 focus:ring-sky-100"
                   />
                 </div>
+              </div>
 
-                <div>
-                  <div className="flex items-center justify-between">
-                    <label
-                      htmlFor="blog-excerpt"
-                      className="block text-sm font-bold text-slate-800"
-                    >
-                      Excerpt (SEO Summary)
-                    </label>
-                    <span className="text-xs text-slate-500">
-                      {excerpt.length}/{MAX_EXCERPT_LENGTH}
-                    </span>
-                  </div>
-                  <input
-                    id="blog-excerpt"
-                    type="text"
-                    maxLength={MAX_EXCERPT_LENGTH}
-                    value={excerpt}
-                    onChange={(e) => setExcerpt(e.target.value)}
-                    placeholder="Optional — auto-generated from content if left blank"
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] shadow-xs outline-none transition focus:border-[#0284C7] focus:ring-2 focus:ring-sky-100"
-                  />
+              <div>
+                <div className="flex items-center justify-between">
+                  <label
+                    htmlFor="blog-excerpt"
+                    className="block text-sm font-bold text-slate-800"
+                  >
+                    Excerpt (SEO Summary)
+                  </label>
+                  <span className="text-xs text-slate-500">
+                    {excerpt.length}/{MAX_EXCERPT_LENGTH}
+                  </span>
                 </div>
+                <input
+                  id="blog-excerpt"
+                  type="text"
+                  maxLength={MAX_EXCERPT_LENGTH}
+                  value={excerpt}
+                  onChange={(e) => setExcerpt(e.target.value)}
+                  placeholder="Optional — auto-generated from content if left blank"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] shadow-xs outline-none transition focus:border-[#0284C7] focus:ring-2 focus:ring-sky-100"
+                />
               </div>
 
               <BlogMediaUploader

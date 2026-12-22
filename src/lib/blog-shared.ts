@@ -99,6 +99,30 @@ export function formatBlogDate(isoDate: string): string {
   }).format(parsed);
 }
 
+export function isValidDateString(input: string): boolean {
+  const trimmed = input.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    const parsed = new Date(`${trimmed}T00:00:00.000Z`);
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === trimmed;
+  }
+  const parsed = new Date(trimmed);
+  return !Number.isNaN(parsed.getTime());
+}
+
+export function toDateInputValue(isoDate?: string): string {
+  if (isoDate) {
+    const trimmed = isoDate.trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed) && isValidDateString(trimmed)) {
+      return trimmed;
+    }
+    const parsed = new Date(trimmed);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toISOString().slice(0, 10);
+    }
+  }
+  return new Date().toISOString().slice(0, 10);
+}
+
 export function normalizeIsoDate(input?: string): string {
   if (input) {
     const trimmed = input.trim();

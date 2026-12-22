@@ -145,7 +145,7 @@ export async function PUT(
         excerpt: validated.data.excerpt,
         category: validated.data.category,
         author: validated.data.author,
-        date: existingParsed.date,
+        date: validated.data.date || existingParsed.date,
         updatedAt: new Date().toISOString(),
       });
 

@@ -1,7 +1,8 @@
 ---
 title: "Fridge Leaking Water in Kakinada? 6 Common Causes and Safe Checks"
 slug: "fridge-water-leakage-kakinada-causes-fixes"
-date: "2026-12-22T18:42:05.354Z"
+date: "2026-12-23T00:00:00.000Z"
+updatedAt: "2026-12-22T19:23:49.774Z"
 excerpt: "Fridge leaking water under the vegetable drawer or onto the kitchen floor in Kakinada? Learn six common causes, safe checks and when to book doorstep repair."
 category: "Fridge Repair Tips"
 author: "Kakinada Fridge Care"

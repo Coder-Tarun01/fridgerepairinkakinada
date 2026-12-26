@@ -2,6 +2,7 @@
 title: "Excess Ice in Your Single-Door Fridge in Kakinada? 6 Safe Freezer Checks"
 slug: "single-door-fridge-excess-ice-buildup-kakinada"
 date: "2026-12-27T00:00:00.000Z"
+updatedAt: "2026-12-26T20:15:15.270Z"
 excerpt: "Freezer covered in ice? Learn six safe checks for single-door fridge frost, when to defrost, what to avoid, and when to book fridge repair in Kakinada."
 category: "Fridge Repair Tips"
 author: "Kakinada Fridge Care"
@@ -79,7 +80,7 @@ If you smell burning, see sparking, notice a damaged power cord or suspect refri
 
 Kakinada Fridge Care provides doorstep refrigerator inspection across the city, including single-door, double-door and side-by-side models. Tell the team your brand, model, how quickly the ice returns and whether the fresh-food compartment is cooling normally. A photograph of the frost can also be useful.
 
-Explore our [single-door fridge repair service](/single-door-fridge-repair-kakinada), [double-door refrigerator repair](/double-door-fridge-repair-kakinada) or [side-by-side refrigerator repair](/side-by-side-refrigerator-repair-kakinada). You can [book a doorstep fridge checkup](/contact), [call the team](tel:+919848151735) or [message us on WhatsApp](https://wa.me/919848151735?text=Hello%20Kakinada%20Fridge%20Care%2C%20my%20fridge%20freezer%20has%20excess%20ice.%20Please%20share%20a%20technician%20slot.) to discuss availability and pricing directly.
+Explore our [single-door fridge repair service](/single-door-fridge-repair-kakinada), [double-door refrigerator repair](/double-door-fridge-repair-kakinada) or [side-by-side refrigerator repair](/side-by-side-refrigerator-repair-kakinada). You can [book a doorstep fridge checkup](/contact), call +91 98481 51735 or [message us on WhatsApp](https://wa.me/919848151735?text=Hello%20Kakinada%20Fridge%20Care%2C%20my%20fridge%20freezer%20has%20excess%20ice.%20Please%20share%20a%20technician%20slot.) to discuss availability and pricing directly.
 
 ## Frequently asked questions
 

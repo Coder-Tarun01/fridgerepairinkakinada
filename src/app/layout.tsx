@@ -47,10 +47,6 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_CONFIG.brandName }],
   creator: SITE_CONFIG.brandName,
   publisher: SITE_CONFIG.brandName,
-  icons: {
-    icon: [{ url: "/my%20logo.png", type: "image/png" }],
-    apple: [{ url: "/my%20logo.png", type: "image/png" }],
-  },
   robots: {
     index: true,
     follow: true,

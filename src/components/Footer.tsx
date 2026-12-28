@@ -12,7 +12,7 @@ const PARTNER_BACKLINKS = [
   },
   {
     label: "AC Repair in Kakinada",
-    href: "https://acrepairkakinada.taruninti.in/",
+    href: "https://acrepairinkakinada.taruninti.in/",
   },
 ];
 

@@ -4,17 +4,7 @@ import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
 import { SERVICE_COVERAGE_LABEL } from "@/data/kakinada";
 import { SITE_CONFIG, buildServiceBookingMessage, buildWhatsAppUrl } from "@/config/site";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-
-const PARTNER_BACKLINKS = [
-  {
-    label: "Washing Machine Repair in Kakinada",
-    href: "https://washingmachinerepairinkakinada.taruninti.in/",
-  },
-  {
-    label: "AC Repair in Kakinada",
-    href: "https://acrepairinkakinada.taruninti.in/",
-  },
-];
+import PARTNER_BACKLINKS from "@/data/backlinks.json";
 
 const SERVICE_LINKS = [
   {
@@ -132,8 +122,8 @@ export function Footer() {
               Our Other Kakinada Services
             </h4>
             <ul className="mt-2.5 space-y-2 text-sm">
-              {PARTNER_BACKLINKS.map((site) => (
-                <li key={site.href}>
+              {PARTNER_BACKLINKS.map((site, index) => (
+                <li key={`${site.href}-${index}`}>
                   <a
                     href={site.href}
                     target="_blank"

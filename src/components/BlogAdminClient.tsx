@@ -11,6 +11,7 @@ import {
   FileText,
   GitBranch,
   KeyRound,
+  Link2,
   Loader2,
   Lock,
   PenLine,
@@ -34,6 +35,7 @@ import {
 } from "@/lib/blog-shared";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { BlogMediaUploader } from "@/components/BlogMediaUploader";
+import { BacklinksAdminPanel } from "@/components/BacklinksAdminPanel";
 
 interface RepoPostItem {
   slug: string;
@@ -91,6 +93,7 @@ export function BlogAdminClient() {
   const [authError, setAuthError] = useState<string | null>(null);
 
   const [repoMeta, setRepoMeta] = useState<RepoMeta | null>(null);
+  const [activeSection, setActiveSection] = useState<"posts" | "backlinks">("posts");
   const [posts, setPosts] = useState<RepoPostItem[]>([]);
   const [listLoading, setListLoading] = useState(false);
   const [postLoadingSlug, setPostLoadingSlug] = useState<string | null>(null);
@@ -204,6 +207,7 @@ export function BlogAdminClient() {
   function handleLock() {
     setAdminSecret(null);
     setShowSecret(false);
+    setActiveSection("posts");
     setPosts([]);
     setRepoMeta(null);
     setAuthError(null);
@@ -682,6 +686,44 @@ export function BlogAdminClient() {
         </div>
       </div>
 
+      <div
+        role="tablist"
+        aria-label="Admin sections"
+        className="mt-5 inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-xs"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSection === "posts"}
+          onClick={() => setActiveSection("posts")}
+          className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition ${
+            activeSection === "posts"
+              ? "bg-[#0F172A] text-white shadow-xs"
+              : "text-slate-600 hover:bg-slate-100 hover:text-[#0F172A]"
+          }`}
+        >
+          <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Blog Posts</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSection === "backlinks"}
+          onClick={() => setActiveSection("backlinks")}
+          className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition ${
+            activeSection === "backlinks"
+              ? "bg-[#0F172A] text-white shadow-xs"
+              : "text-slate-600 hover:bg-slate-100 hover:text-[#0F172A]"
+          }`}
+        >
+          <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Footer Backlinks</span>
+        </button>
+      </div>
+
+      {activeSection === "backlinks" ? (
+        <BacklinksAdminPanel adminSecret={adminSecret} />
+      ) : (
       <div className="mt-6 grid gap-6 lg:grid-cols-12">
         <aside className="lg:col-span-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
@@ -1271,6 +1313,7 @@ export function BlogAdminClient() {
           </form>
         </section>
       </div>
+      )}
     </div>
   );
 }

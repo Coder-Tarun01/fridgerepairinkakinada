@@ -2,7 +2,7 @@
 title: "Excess Ice in Your Single-Door Fridge in Kakinada? 6 Safe Freezer Checks"
 slug: "single-door-fridge-excess-ice-buildup-kakinada"
 date: "2026-12-27T00:00:00.000Z"
-updatedAt: "2026-12-26T20:15:15.270Z"
+updatedAt: "2027-01-01T00:00:00.000Z"
 excerpt: "Freezer covered in ice? Learn six safe checks for single-door fridge frost, when to defrost, what to avoid, and when to book fridge repair in Kakinada."
 category: "Fridge Repair Tips"
 author: "Kakinada Fridge Care"
@@ -107,3 +107,5 @@ The correct interval depends on your model, usage and frost accumulation. Follow
 - [LG India: Removing frost and ice in top or bottom freezer refrigerators](https://www.lg.com/in/support/product-support/troubleshoot/help-library/cs-CT52006627-20155579680454/)
 
 These are general troubleshooting references. Always follow the specific instructions and safety guidance supplied with your own refrigerator.
+
+*Need help arranging an inspection? Visit our main [fridge repair in Kakinada](/) page to request an independent local technician via WhatsApp or call +91 98481 51735.*

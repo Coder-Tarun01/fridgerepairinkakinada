@@ -12,13 +12,14 @@ export {
   DEFAULT_BLOG_CATEGORY,
   deriveExcerpt,
   estimateReadingTime,
+  extractCoverImage,
   formatBlogDate,
   isValidSlug,
   parseBlogMarkdown,
   serializeBlogMarkdown,
   slugifyTitle,
 } from "@/lib/blog-shared";
-export type { BlogFrontmatter, BlogPost, BlogPostSummary, BlogPostPayload } from "@/lib/blog-shared";
+export type { BlogCoverImage, BlogFrontmatter, BlogPost, BlogPostSummary, BlogPostPayload } from "@/lib/blog-shared";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "blog");
 
@@ -55,6 +56,7 @@ export function getAllPosts(): BlogPostSummary[] {
       category: parsed.category,
       author: parsed.author,
       readingTimeMinutes: parsed.readingTimeMinutes,
+      ...(parsed.coverImage ? { coverImage: parsed.coverImage } : {}),
     });
   }
 

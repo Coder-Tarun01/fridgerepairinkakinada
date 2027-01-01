@@ -1,38 +1,47 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
-import { SERVICE_COVERAGE_LABEL } from "@/data/kakinada";
+import { ArrowUpRight, Info, MapPin, Phone } from "lucide-react";
 import { SITE_CONFIG, buildServiceBookingMessage, buildWhatsAppUrl } from "@/config/site";
+import { GENERAL_CHECKUP_OPTION } from "@/data/services";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import PARTNER_BACKLINKS from "@/data/backlinks.json";
 
 const SERVICE_LINKS = [
   {
-    label: "Side-by-Side Refrigerator Repair",
-    href: "/side-by-side-refrigerator-repair-kakinada",
+    label: "Fridge Repair in Kakinada (Home)",
+    href: "/",
   },
   {
     label: "Single Door Fridge Repair",
     href: "/single-door-fridge-repair-kakinada",
   },
   {
-    label: "Double Door Fridge Repair (Inverter & Non-Inverter)",
+    label: "Double Door Fridge Repair",
     href: "/double-door-fridge-repair-kakinada",
   },
   {
-    label: "Fridge Repair Blog & Guides",
+    label: "Side-by-Side Refrigerator Repair",
+    href: "/side-by-side-refrigerator-repair-kakinada",
+  },
+  {
+    label: "Fridge Repair Blog & Maintenance Guides",
     href: "/blog",
   },
   {
-    label: "Book Doorstep Fridge Service / Contact",
+    label: "Contact & WhatsApp Request",
     href: "/contact",
+  },
+  {
+    label: "Service Disclosure & Privacy",
+    href: "/service-disclosure",
   },
 ];
 
 export function Footer() {
   const defaultWhatsapp = buildWhatsAppUrl(
-    buildServiceBookingMessage("Doorstep Fridge Checkup")
+    buildServiceBookingMessage(GENERAL_CHECKUP_OPTION.title)
   );
+  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="border-t border-slate-800 bg-[#0F172A] pb-24 text-slate-300 md:pb-10">
@@ -47,20 +56,31 @@ export function Footer() {
                 height={40}
                 className="h-10 w-[60px] shrink-0 rounded-lg bg-black object-contain ring-1 ring-slate-700"
               />
-              <span className="text-base font-extrabold tracking-tight">
-                {SITE_CONFIG.brandName}
-              </span>
+              <div>
+                <span className="block text-base font-extrabold tracking-tight">
+                  {SITE_CONFIG.brandName}
+                </span>
+                <span className="block text-xs font-semibold text-sky-300">
+                  {SITE_CONFIG.operatorName}
+                </span>
+              </div>
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Certified 60-minute doorstep fridge &amp; refrigerator repair in Kakinada. Discuss
-              pricing directly via Call or WhatsApp with genuine OEM spare parts and transparent
-              doorstep service.
+              Online service coordinator connecting Kakinada residents with independent local
+              refrigerator technicians. No physical shop. Availability, inspection charges, repair
+              estimates, parts, and warranty must be confirmed with the technician.
             </p>
             <div className="mt-5 space-y-2.5 text-sm">
+              <p className="flex items-center gap-2 font-bold text-white">
+                <Phone className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                <a href={SITE_CONFIG.telLink} className="hover:text-sky-300">
+                  {SITE_CONFIG.displayPhone}
+                </a>
+              </p>
               <div className="flex flex-wrap items-center gap-2.5">
                 <a
                   href={SITE_CONFIG.telLink}
-                  aria-label="Call Now"
+                  aria-label={`Call ${SITE_CONFIG.displayPhone}`}
                   className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-bold text-white transition-colors duration-200 hover:border-sky-400 hover:text-sky-300"
                 >
                   <Phone className="h-4 w-4 text-sky-400" aria-hidden="true" />
@@ -70,23 +90,33 @@ export function Footer() {
                   href={defaultWhatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Book via WhatsApp"
+                  aria-label="Send request on WhatsApp"
                   className="inline-flex items-center gap-2 rounded-lg bg-[#15803D] px-3 py-2 text-xs font-bold text-white transition-colors duration-200 hover:bg-[#166534]"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
-                  <span>WhatsApp Checkup</span>
+                  <span>Send Request on WhatsApp</span>
                 </a>
               </div>
-              <p className="flex items-center gap-2 text-xs text-slate-300">
-                <Clock className="h-4 w-4 text-sky-400" aria-hidden="true" />
-                <span>{SITE_CONFIG.serviceHours}</span>
+              <p className="flex items-start gap-2 text-xs text-slate-400">
+                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
+                <span>
+                  WhatsApp inquiries share only necessary request details with the relevant local
+                  technician.{" "}
+                  <Link
+                    href="/service-disclosure"
+                    className="font-semibold text-sky-300 underline underline-offset-2 hover:text-sky-200"
+                  >
+                    Read disclosure
+                  </Link>
+                  .
+                </span>
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-4">
             <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-              Dedicated Service Pages
+              Site Links &amp; Service Pages
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {SERVICE_LINKS.map((link) => (
@@ -104,18 +134,15 @@ export function Footer() {
 
           <div className="lg:col-span-4">
             <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-              Service Coverage
+              Service Area
             </h3>
             <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
               <span>
-                <strong className="text-white">{SERVICE_COVERAGE_LABEL}</strong> — Full doorstep
-                fridge &amp; refrigerator repair service across every city neighborhood and
-                surrounding area.
+                <strong className="text-white">Kakinada, Andhra Pradesh</strong> — Online
+                coordination only (no walk-in shop). Confirm technician availability for your exact
+                street or landmark directly on WhatsApp or call.
               </span>
-            </p>
-            <p className="mt-3 text-xs font-semibold text-sky-300">
-              60-Min Doorstep Arrival • 7 Days a Week
             </p>
 
             <h4 className="mt-6 text-xs font-bold uppercase tracking-wider text-white">
@@ -141,10 +168,10 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row">
           <p className="text-slate-300">
-            © 2026 {SITE_CONFIG.brandName}. All rights reserved.
+            © {currentYear} {SITE_CONFIG.fullBrandLabel}. Online service coordinator.
           </p>
           <p className="flex items-center gap-2 text-slate-300">
-            <span>Digital Partner:</span>
+            <span>Operated by</span>
             <a
               href={SITE_CONFIG.creditUrl}
               target="_blank"
@@ -153,7 +180,7 @@ export function Footer() {
             >
               <Image
                 src={SITE_CONFIG.logoPath}
-                alt="Tarun Inti logo"
+                alt="Inti Tarun Services logo"
                 width={24}
                 height={16}
                 className="h-4 w-6 rounded-xs bg-black object-contain ring-1 ring-slate-700"

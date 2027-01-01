@@ -122,13 +122,24 @@ const MARKDOWN_COMPONENTS: Components = {
     }
 
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={mediaSrc}
-        alt={alt ?? ""}
-        loading="lazy"
-        className="my-6 max-h-[520px] w-full rounded-2xl border border-slate-200 object-cover shadow-xs"
-      />
+      <figure className="my-6">
+        <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-xs">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={mediaSrc}
+            alt={alt ?? ""}
+            width={1280}
+            height={720}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+        </div>
+        {alt ? (
+          <figcaption className="mt-2 text-center text-xs font-medium text-slate-500">
+            {alt}
+          </figcaption>
+        ) : null}
+      </figure>
     );
   },
 };

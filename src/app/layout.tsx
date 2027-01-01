@@ -6,8 +6,6 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { RouteTransition } from "@/components/RouteTransition";
-import { JsonLd } from "@/components/JsonLd";
-import { buildLocalBusinessSchema } from "@/lib/schema";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -30,23 +28,14 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
   title: {
-    default: "Fridge Repair in Kakinada | 60-Min Doorstep Refrigerator Service",
+    default: "Fridge Repair in Kakinada | Inti Tarun Services",
     template: "%s | Kakinada Fridge Care",
   },
   description:
-    "Need fast fridge repair in Kakinada? Certified doorstep technicians for Single Door, Double Door (Inverter & Non-Inverter) & Side-by-Side Refrigerators. Discuss pricing directly via Call or WhatsApp.",
-  keywords: [
-    "Fridge Repair in Kakinada",
-    "Refrigerator Repair in Kakinada",
-    "Doorstep Fridge Mechanic Kakinada",
-    "Single Door Fridge Repair Kakinada",
-    "Double Door Inverter Refrigerator Repair Kakinada",
-    "Side by Side Refrigerator Repair Kakinada",
-    "Kakinada Fridge Care",
-  ],
-  authors: [{ name: SITE_CONFIG.brandName }],
-  creator: SITE_CONFIG.brandName,
-  publisher: SITE_CONFIG.brandName,
+    "Fridge repair in Kakinada through independent local technicians. Request single-door, double-door and side-by-side refrigerator service via WhatsApp.",
+  authors: [{ name: SITE_CONFIG.fullBrandLabel }],
+  creator: SITE_CONFIG.operatorName,
+  publisher: SITE_CONFIG.operatorName,
   robots: {
     index: true,
     follow: true,
@@ -63,17 +52,17 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_CONFIG.domain,
     siteName: SITE_CONFIG.brandName,
-    title: "Fridge Repair in Kakinada | 60-Min Doorstep Refrigerator Service",
+    title: "Fridge Repair in Kakinada | Inti Tarun Services",
     description:
-      "Need fast fridge repair in Kakinada? Certified doorstep technicians for Single Door, Double Door (Inverter & Non-Inverter) & Side-by-Side Refrigerators. Discuss pricing directly.",
+      "Fridge repair in Kakinada through independent local technicians. Request single-door, double-door and side-by-side refrigerator service via WhatsApp.",
     images: [SITE_CONFIG.ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fridge Repair in Kakinada | 60-Min Doorstep Service",
+    title: "Fridge Repair in Kakinada | Inti Tarun Services",
     description:
-      "60-minute doorstep fridge repair & checkup across Kakinada. Discuss pricing directly on Call or WhatsApp.",
-    images: ["/my%20logo.png"],
+      "Request independent local fridge technicians in Kakinada via WhatsApp or call +91 98481 51735.",
+    images: [SITE_CONFIG.ogImage.url],
   },
 };
 
@@ -94,7 +83,6 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <JsonLd data={buildLocalBusinessSchema()} />
         <Navbar />
         <main id="main-content" className="flex-1">
           <RouteTransition>{children}</RouteTransition>

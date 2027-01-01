@@ -124,3 +124,5 @@ When the smell returns after safe cleaning, cooling is inadequate, the door seal
 - [More fridge repair guides for Kakinada](/blog)
 
 A clean, properly chilled refrigerator is the goal. Start with the six safe checks above, and if the odour keeps returning, ask for a professional diagnosis instead of replacing parts based on guesswork.
+
+*Need help arranging an inspection? Visit our main [fridge repair in Kakinada](/) page to request an independent local technician via WhatsApp or call +91 98481 51735.*

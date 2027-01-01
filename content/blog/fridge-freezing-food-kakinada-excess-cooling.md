@@ -118,3 +118,5 @@ These manufacturer guides explain model-specific temperature, storage and airflo
 - [Samsung India: How to address food freezing in the refrigerator compartment](https://www.samsung.com/in/support/home-appliances/how-to-address-food-freezing-in-the-samsung-refrigerator-compartment/)
 - [LG India: Troubleshooting frozen food in the refrigerator compartment](https://www.lg.com/in/support/product-support/troubleshoot/help-library/cs-CT52006627-20154720543257/)
 - [FDA: Refrigerator and freezer storage temperatures](https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely)
+
+*Need help arranging an inspection? Visit our main [fridge repair in Kakinada](/) page to request an independent local technician via WhatsApp or call +91 98481 51735.*

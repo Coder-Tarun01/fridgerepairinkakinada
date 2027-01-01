@@ -9,15 +9,15 @@ interface FaqAccordionProps {
 
 export function FaqAccordion({
   faqs,
-  title = "Frequently Asked Questions — Fridge Repair in Kakinada",
-  subtitle = "Everything you need to know about our doorstep inspection, direct pricing consultation, genuine spare parts, and service timing.",
+  title = "Fridge Repair in Kakinada — Frequently Asked Questions",
+  subtitle = "Straightforward answers about how our online coordination works, WhatsApp requests, and confirming charges with independent local technicians.",
 }: FaqAccordionProps) {
   return (
     <section id="faqs" className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
       <div className="mb-8 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0369A1]">
           <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
-          Customer Help &amp; Pricing FAQs
+          Customer Help &amp; Disclosure FAQs
         </span>
         <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
           {title}

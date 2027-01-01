@@ -6,6 +6,11 @@ export const MAX_CONTENT_LENGTH = 200_000;
 export const DEFAULT_BLOG_CATEGORY = "Fridge Repair Tips";
 export const DEFAULT_BLOG_AUTHOR = "Kakinada Fridge Care";
 
+export interface BlogCoverImage {
+  src: string;
+  alt: string;
+}
+
 export interface BlogFrontmatter {
   title: string;
   slug: string;
@@ -18,10 +23,22 @@ export interface BlogFrontmatter {
 
 export interface BlogPostSummary extends BlogFrontmatter {
   readingTimeMinutes: number;
+  coverImage?: BlogCoverImage;
 }
 
 export interface BlogPost extends BlogPostSummary {
   content: string;
+}
+
+export function extractCoverImage(content: string): BlogCoverImage | undefined {
+  const match = content.match(/!\[([^\]]*)\]\((\/[^)\s]+|https?:\/\/[^)\s]+)\)/);
+  if (!match) return undefined;
+  const src = match[2].trim();
+  if (/\.(mp4|webm|mov|ogg)(\?|$)/i.test(src)) return undefined;
+  return {
+    src,
+    alt: match[1].trim(),
+  };
 }
 
 export interface BlogPostPayload {
@@ -173,6 +190,8 @@ export function parseBlogMarkdown(
   const author = meta.author?.trim() || DEFAULT_BLOG_AUTHOR;
   const excerpt = meta.excerpt?.trim() || deriveExcerpt(body);
 
+  const coverImage = extractCoverImage(body);
+
   return {
     title,
     slug,
@@ -183,6 +202,7 @@ export function parseBlogMarkdown(
     author,
     content: body,
     readingTimeMinutes: estimateReadingTime(body),
+    ...(coverImage ? { coverImage } : {}),
   };
 }
 

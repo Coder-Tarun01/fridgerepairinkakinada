@@ -42,3 +42,12 @@ A soft click every few minutes without the compressor starting usually points to
 ## When to Call a Technician
 
 If cooling does not return after checking airflow, settings, and power, book a doorstep inspection in Kakinada via [our contact page](/contact) so a technician can test the compressor, fan motor, sensors, and gas pressure accurately.
+
+You can also explore our main [fridge repair in Kakinada](/) page or browse service options by appliance type: [single-door fridge repair](/single-door-fridge-repair-kakinada), [double-door fridge repair](/double-door-fridge-repair-kakinada), and [side-by-side refrigerator repair](/side-by-side-refrigerator-repair-kakinada).
+
+## Related Troubleshooting Guides
+
+- [Freezer cold but fridge warm? 6 checks for double-door refrigerators](/blog/freezer-cold-fridge-warm-kakinada-double-door)
+- [Fridge running continuously in Kakinada? 6 safe checks](/blog/fridge-keeps-running-kakinada)
+- [Fridge side walls hot in Kakinada? 6 safe checks](/blog/fridge-side-walls-hot-kakinada)
+- [Fridge leaking water in Kakinada? 6 common causes and safe checks](/blog/fridge-water-leakage-kakinada-causes-fixes)

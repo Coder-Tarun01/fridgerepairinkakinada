@@ -9,24 +9,18 @@ import { ServicePageTemplate, ServiceIssueDetail } from "@/components/ServicePag
 const PATH = "/single-door-fridge-repair-kakinada";
 const service = SERVICE_CATALOG.find((s) => s.id === "single-door-refrigerator")!;
 
-const PAGE_TITLE =
-  "Single Door Fridge Repair in Kakinada | Doorstep Technician";
+const PAGE_TITLE = "Single Door Fridge Repair in Kakinada | Direct-Cool Service";
 const PAGE_DESCRIPTION =
-  "Need Single Door Fridge Repair in Kakinada? Doorstep checkup covering direct-cool coil inspection, thermostat & defrost button test, relay/OLP check & door gasket inspection. Discuss pricing directly via Call or WhatsApp.";
+  "Request single-door fridge repair in Kakinada through independent local technicians for thermostat, relay/OLP, excess ice, and door gasket checks via WhatsApp.";
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
+  title: { absolute: `${PAGE_TITLE} | Kakinada Fridge Care` },
   description: PAGE_DESCRIPTION,
-  keywords: [
-    "Single Door Fridge Repair Kakinada",
-    "Single door Refrigerator checkup Kakinada",
-    "Direct Cool Fridge Mechanic Kakinada",
-    "Fridge Repair in Kakinada",
-  ],
   alternates: {
     canonical: PATH,
   },
   openGraph: {
+    type: "website",
     url: PATH,
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
@@ -40,51 +34,57 @@ export const metadata: Metadata = {
       SITE_CONFIG.ogImage,
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [service.image],
+  },
 };
 
 const SINGLE_DOOR_ISSUES: ServiceIssueDetail[] = [
   {
-    symptom: "Light Is On Inside, But Zero Cooling",
-    cause: "Burned PTC start relay, faulty overload protector (OLP), or stuck thermostat dial.",
-    fix: "Compressor winding test and instant relay/OLP or thermostat replacement.",
+    symptom: "Light Is On Inside, But No Cooling",
+    cause: "Possible faulty PTC start relay, overload protector (OLP), thermostat, or power issue.",
+    fix: "Electrical continuity, relay/OLP, thermostat, and compressor checks before quoting repair.",
   },
   {
-    symptom: "Excessive Ice Blockage & Push-Button Defrost Not Working",
-    cause: "Jammed defrost button switch or thermostat capillary sensing bulb drift.",
-    fix: "Thermostat assembly replacement and freezer drain tray clearing.",
+    symptom: "Excessive Ice Buildup & Defrost Button Issues",
+    cause: "Stuck defrost push-button, drifted thermostat sensor, or door seal air leaks.",
+    fix: "Thermostat assembly inspection and safe defrosting advice (never use sharp knives).",
   },
   {
-    symptom: "Freezer Punctured With Knife During Ice Cleaning",
-    cause: "Sharp knife pierce causing instant refrigerant gas escape and compressor oil moisture.",
-    fix: "Aluminum freezer plate brazing/replacement, vacuum flushing, and R134a/R600a refill.",
+    symptom: "Freezer Plate Punctured While Scraping Ice",
+    cause: "Sharp tool damage can release refrigerant and introduce moisture into the cooling line.",
+    fix: "Unplug immediately and request a qualified technician to inspect whether plate repair or replacement is viable.",
   },
   {
-    symptom: "Door Not Closing Tightly & Water Dripping Inside",
-    cause: "Torn or stiff magnetic rubber gasket letting warm coastal air condense inside.",
-    fix: "Exact-size magnetic door rubber gasket replacement for zero air leakage.",
+    symptom: "Door Not Closing Tightly or Condensation Inside",
+    cause: "Worn, dirty, or hardened magnetic rubber gasket or misaligned hinges.",
+    fix: "Door seal and alignment inspection; confirm exact model compatibility if replacement is needed.",
   },
 ];
 
 const SINGLE_DOOR_FAQS: FAQItem[] = [
   {
-    question: "What does the Single door Refrigerator checkup cover in Kakinada?",
+    question: "What does a single-door refrigerator checkup inquiry cover in Kakinada?",
     answer:
-      "It covers doorstep arrival anywhere in Kakinada plus full testing of your direct-cool freezer coil, thermostat and defrost button, compressor relay/OLP, electrical continuity, and magnetic door gasket. Discuss pricing directly via Call or WhatsApp.",
+      "You can request an independent local technician to inspect the direct-cool freezer coil, thermostat and defrost button, compressor relay/OLP, and magnetic door gasket. Confirm inspection charges directly before the visit.",
   },
   {
-    question: "Can a punctured single-door freezer plate be repaired at home?",
+    question: "My single-door freezer was punctured with a knife. What should I do?",
     answer:
-      "Yes! If the freezer plate was accidentally punctured while scraping ice, turn off the fridge immediately to prevent moisture suction. Our Kakinada technician can seal or replace the evaporator plate, flush the line, and recharge gas on site.",
+      "Switch off and unplug the refrigerator right away so moisture does not get pulled into the system. Send a WhatsApp inquiry describing the brand, model, and damage so a technician can advise on inspection options.",
   },
   {
-    question: "My single door fridge makes a 'click' sound every few minutes and stays warm. Why?",
+    question: "Why does my single-door fridge click repeatedly and stay warm?",
     answer:
-      "A repeated clicking sound usually means the overload protector (OLP) is tripping because of a weak PTC relay or low voltage. We carry genuine relays and OLPs for immediate doorstep replacement.",
+      "Repeated clicking can point to a tripping overload protector, start relay fault, or low voltage. A local fridge technician in Kakinada should test the electrical supply and compressor safely.",
   },
   {
-    question: "How fast can you reach my home in Kakinada?",
+    question: "How are pricing, spare parts, and warranty handled?",
     answer:
-      "Our certified doorstep technicians cover all over Kakinada and reach homes across the city and surrounding areas within 60 minutes.",
+      "Inti Tarun Services is an online coordinator with no physical shop. Inspection charges, repair estimates, parts, and any warranty must be confirmed directly with the assigned independent technician.",
   },
 ];
 
@@ -103,22 +103,45 @@ export default function SingleDoorPage() {
       />
       <ServicePageTemplate
         breadcrumbLabel="Single Door Fridge Repair"
-        h1="Single Door Fridge Repair in Kakinada — 60-Min Doorstep Checkup"
-        heroSummary="Trusted direct-cool single door refrigerator repair across Kakinada for LG, Samsung, Whirlpool, Godrej, and Haier. Same-day fixes for thermostat failure, relay/OLP tripping, freezer puncture, and gas charging—discuss pricing directly."
+        h1="Single Door Fridge Repair in Kakinada"
+        heroSummary="Request an independent local technician for direct-cool single-door refrigerator repair and maintenance in Kakinada. Share your brand, model, and issue via WhatsApp to discuss availability and inspection charges."
         services={[service]}
         defaultServiceId={service.id}
-        checklistTitle="Single Door Refrigerator Checkup"
+        checklistTitle="Single-Door Checkup Scope"
         checklistItems={[
-          "Direct-cool evaporator plate & freezer cooling coil inspection",
-          "Mechanical thermostat cut-in/cut-out & defrost push-button testing",
-          "Compressor PTC relay, overload protector (OLP) & amp load check",
-          "Refrigerant pressure & freezer leak detection check",
-          "Magnetic door rubber gasket & drain tray inspection",
+          "Direct-cool evaporator plate and freezer coil inspection",
+          "Mechanical thermostat and defrost push-button checks",
+          "Compressor PTC relay, overload protector (OLP), and load testing",
+          "Refrigerant leak assessment if cooling loss suggests sealed-system trouble",
+          "Magnetic door rubber gasket and drain tray check",
         ]}
-        issuesTitle="Single Door Fridge Faults We Solve Fast"
+        issuesTitle="Common Single-Door Fridge Symptoms"
         issues={SINGLE_DOOR_ISSUES}
         faqs={SINGLE_DOOR_FAQS}
-        faqTitle="Single Door Fridge Repair FAQs — Kakinada"
+        faqTitle="Single-Door Fridge Repair FAQs — Kakinada"
+        relatedServices={[
+          {
+            label: "Double Door Fridge Repair in Kakinada",
+            href: "/double-door-fridge-repair-kakinada",
+            description: "Inverter and non-inverter frost-free checkup requests.",
+          },
+          {
+            label: "Side-by-Side Refrigerator Repair in Kakinada",
+            href: "/side-by-side-refrigerator-repair-kakinada",
+            description: "Dual-zone cooling, dispenser, and digital display diagnostics.",
+          },
+          {
+            label: "All Fridge Repair Services (Home)",
+            href: "/",
+            description: "Overview of fridge repair in Kakinada and troubleshooting guides.",
+          },
+        ]}
+        relatedGuideSlugs={[
+          "single-door-fridge-excess-ice-buildup-kakinada",
+          "fridge-door-not-closing-door-seal-kakinada",
+          "why-is-my-fridge-not-cooling-kakinada-guide",
+          "fridge-not-turning-on-after-power-cut-kakinada",
+        ]}
       />
     </>
   );

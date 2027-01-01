@@ -1,5 +1,6 @@
-import { Clock, MapPin, Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { COVERAGE_SEGMENTS, SERVICE_COVERAGE_LABEL } from "@/data/kakinada";
+import { GENERAL_CHECKUP_OPTION } from "@/data/services";
 import { SITE_CONFIG, buildServiceBookingMessage, buildWhatsAppUrl } from "@/config/site";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
@@ -14,33 +15,33 @@ export function KakinadaCoverage() {
               {SERVICE_COVERAGE_LABEL}
             </span>
             <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
-              60-Minute Doorstep Fridge Mechanic All Over Kakinada
+              Fridge Technician Coverage Across Kakinada
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-              No matter where you live in Kakinada—city center, residential colonies, apartments,
-              or surrounding areas—our mobile service engineers reach your doorstep fast, 7 days a
-              week from 7:00 AM to 10:00 PM.
+              Inti Tarun Services has no physical shop. Share your locality or landmark in Kakinada
+              on WhatsApp or call {SITE_CONFIG.displayPhone} to check availability with an
+              independent local refrigerator technician.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href={SITE_CONFIG.telLink}
-                aria-label="Call Now"
+                aria-label={`Call ${SITE_CONFIG.displayPhone}`}
                 className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-sm font-bold text-white transition-colors duration-200 hover:bg-slate-800"
               >
                 <Phone className="h-4 w-4 text-sky-400" aria-hidden="true" />
-                <span>Call Now</span>
+                <span>Call {SITE_CONFIG.displayPhone}</span>
               </a>
               <a
                 href={buildWhatsAppUrl(
-                  buildServiceBookingMessage("Refrigerator Checkup", SERVICE_COVERAGE_LABEL)
+                  buildServiceBookingMessage(GENERAL_CHECKUP_OPTION.title, SERVICE_COVERAGE_LABEL)
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#15803D] px-4 py-2.5 text-sm font-bold text-white transition-colors duration-200 hover:bg-[#166534]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                <span>WhatsApp Your Location</span>
+                <span>Send Request on WhatsApp</span>
               </a>
             </div>
           </div>
@@ -49,7 +50,7 @@ export function KakinadaCoverage() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {COVERAGE_SEGMENTS.map((segment) => {
                 const whatsappHref = buildWhatsAppUrl(
-                  buildServiceBookingMessage("Doorstep Fridge Checkup", SERVICE_COVERAGE_LABEL)
+                  buildServiceBookingMessage(GENERAL_CHECKUP_OPTION.title, SERVICE_COVERAGE_LABEL)
                 );
                 return (
                   <a
@@ -73,9 +74,8 @@ export function KakinadaCoverage() {
                         {segment.description}
                       </p>
                     </div>
-                    <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
-                      <Clock className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
-                      <span>All Over Kakinada • Discuss Directly</span>
+                    <div className="mt-3 text-xs font-semibold text-[#0369A1]">
+                      Request via WhatsApp →
                     </div>
                   </a>
                 );

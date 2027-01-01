@@ -4,8 +4,9 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Clock, MapPin, Menu, Phone, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { SITE_CONFIG, buildServiceBookingMessage, buildWhatsAppUrl } from "@/config/site";
+import { GENERAL_CHECKUP_OPTION } from "@/data/services";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 const NAV_LINKS = [
@@ -23,20 +24,23 @@ export function Navbar() {
   const mobileOpen = openForPath === pathname;
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <div className="bg-[#0F172A] text-white">
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-3 px-4 text-xs font-semibold sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
-            <span className="truncate">
-              Doorstep Fridge Repair —{" "}
-              <strong className="font-extrabold text-sky-300">All Over Kakinada</strong>
+        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-3 px-4 text-[11px] font-semibold sm:px-6 sm:text-xs lg:px-8">
+          <div className="min-w-0 truncate">
+            <span>
+              <strong className="font-extrabold text-sky-300">{SITE_CONFIG.operatorName}</strong>{" "}
+              <span className="hidden sm:inline">• Independent Local Technicians • Kakinada</span>
+              <span className="sm:hidden">• Online Coordinator</span>
             </span>
           </div>
-          <div className="hidden shrink-0 items-center gap-1.5 text-slate-200 sm:flex">
-            <Clock className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
-            <span>60-Min Arrival • {SITE_CONFIG.serviceHours}</span>
-          </div>
+          <a
+            href={SITE_CONFIG.telLink}
+            className="inline-flex shrink-0 items-center gap-1.5 text-sky-200 transition-colors hover:text-white"
+          >
+            <Phone className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+            <span>{SITE_CONFIG.displayPhone}</span>
+          </a>
         </div>
       </div>
 
@@ -81,18 +85,18 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <a
             href={SITE_CONFIG.telLink}
-            aria-label="Call Now"
+            aria-label={`Call ${SITE_CONFIG.displayPhone}`}
             className="hidden items-center gap-1.5 rounded-lg bg-[#0F172A] px-3.5 py-2 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:bg-slate-800 sm:inline-flex"
           >
             <Phone className="h-4 w-4 text-sky-400" aria-hidden="true" />
-            <span>Call Now</span>
+            <span>Call</span>
           </a>
 
           <a
-            href={buildWhatsAppUrl(buildServiceBookingMessage("Doorstep Fridge Checkup"))}
+            href={buildWhatsAppUrl(buildServiceBookingMessage(GENERAL_CHECKUP_OPTION.title))}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Book on WhatsApp"
+            aria-label="Send request on WhatsApp"
             className="hidden items-center gap-1.5 rounded-lg bg-[#15803D] px-3.5 py-2 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:bg-[#166534] sm:inline-flex"
           >
             <WhatsAppIcon className="h-4 w-4" />
@@ -143,6 +147,15 @@ export function Navbar() {
               );
             })}
           </ul>
+          <div className="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-600">
+            <p className="font-semibold text-slate-800">{SITE_CONFIG.fullBrandLabel}</p>
+            <p className="mt-1">
+              Call / WhatsApp:{" "}
+              <a href={SITE_CONFIG.telLink} className="font-bold text-[#0369A1]">
+                {SITE_CONFIG.displayPhone}
+              </a>
+            </p>
+          </div>
         </nav>
       ) : null}
     </header>

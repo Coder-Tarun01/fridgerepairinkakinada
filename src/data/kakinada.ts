@@ -1,22 +1,25 @@
-export const SERVICE_COVERAGE_LABEL = "All Over Kakinada";
+export const SERVICE_COVERAGE_LABEL = "Kakinada";
 
 export const COVERAGE_SEGMENTS = [
   {
     title: "Homes & Apartments",
     description:
-      "Same-day doorstep fridge repair across all residential colonies & gated communities all over Kakinada.",
+      "Request a local fridge technician in Kakinada for single-door, double-door, or side-by-side refrigerator repair and maintenance.",
   },
   {
-    title: "Independent Houses & Villas",
-    description: "60-minute refrigerator technician dispatch across Kakinada city limits & surrounding layouts.",
+    title: "Independent Houses",
+    description:
+      "Coordinate doorstep refrigerator service in Kakinada via WhatsApp or call. Confirm technician availability for your exact locality.",
   },
   {
     title: "Hostels, PGs & Offices",
-    description: "Priority refrigerator cooling & compressor support for student hostels, PGs, and workplaces.",
+    description:
+      "Inquire about fridge service in Kakinada for shared kitchens, student accommodation, and workplace refrigerators.",
   },
   {
-    title: "Shops, Bakeries & Restaurants",
-    description: "Fast refrigerator & freezer cooling maintenance for local businesses all over Kakinada.",
+    title: "Small Shops & Eateries",
+    description:
+      "Ask about independent technician availability for routine cooling checks and refrigerator maintenance in Kakinada.",
   },
 ] as const;
 
@@ -42,43 +45,43 @@ export interface FAQItem {
 
 export const HOME_FAQS: FAQItem[] = [
   {
-    question: "How does pricing work for a doorstep fridge checkup in Kakinada?",
+    question: "How does Inti Tarun Services (Kakinada Fridge Care) work?",
     answer:
-      "You can discuss pricing directly with our technician on Call or WhatsApp before booking, and again after our multi-point doorstep inspection of cooling performance, compressor relay/OLP, thermostat, inverter PCB, defrost system, fan motor, and door gasket. No repair begins without your upfront approval.",
+      "Inti Tarun Services is an online service coordinator with no physical shop in Kakinada. When you send a request on WhatsApp or call +91 98481 51735, we share your request details with an independent local refrigerator technician who can discuss availability and visit options directly with you.",
   },
   {
-    question: "Which areas do your doorstep fridge mechanics cover in Kakinada?",
+    question: "Do you have a physical repair shop in Kakinada?",
     answer:
-      "We cover all over Kakinada—including every city neighborhood, residential colony, apartment complex, and surrounding area—with 60-minute doorstep technician arrival.",
+      "No. We operate strictly as an online coordination website with no physical storefront or walk-in service center. All inspections and repairs are handled at your home by independent local technicians.",
   },
   {
-    question: "Do you repair both Inverter and Non-Inverter Double Door refrigerators?",
+    question: "How do I confirm inspection charges, repair costs, parts, and warranty?",
     answer:
-      "Yes. Our technicians carry digital clamp meters, R600a/R134a gauges, and PCB diagnostic tools to service both conventional frost-free double door refrigerators (heater, bimetal, timer) and modern variable-speed inverter double door models.",
+      "Availability, inspection/visit charges, repair estimates, spare parts pricing, sourcing, and any warranty terms are confirmed directly with the assigned independent technician before work begins. No online payment or booking commitment is taken on this website.",
   },
   {
-    question: "How do I get an estimate for spare parts and gas charging?",
+    question: "How does the WhatsApp request process work?",
     answer:
-      "Contact us directly via Call or WhatsApp to discuss your fridge issue, or book a doorstep checkup. Once our engineer inspects the refrigerator, we share the exact spare part or R134a/R600a gas charging quote directly with you before starting work.",
+      "Select your refrigerator issue or type in the request card and tap 'Send Request on WhatsApp'. Your device opens WhatsApp with a prefilled message addressed to +91 98481 51735. You must send that message in WhatsApp to start the inquiry—clicking the button on the website does not automatically submit or confirm a booking.",
   },
   {
-    question: "Can most refrigerator faults be repaired on the same day?",
+    question: "Which refrigerator types can I request service for in Kakinada?",
     answer:
-      "Yes. Our technicians carry relays, overload protectors, thermostats, defrost heaters, bimetal sensors, fan motors, and refrigerant tools in their service kits so most cooling issues are resolved on the same day.",
+      "You can request refrigerator repair and refrigerator maintenance in Kakinada for single-door direct-cool models, double-door frost-free models (non-inverter and inverter), and side-by-side refrigerators.",
   },
   {
-    question: "My double door fridge freezer is cold, but the bottom section is not cooling. Can you fix it same-day?",
+    question: "Which refrigerator brands can I ask about?",
     answer:
-      "Yes, this is one of the most frequent issues in Kakinada's humid coastal weather. It is typically caused by a faulty defrost heater, bimetal thermal fuse, defrost timer, blocked air duct, or evaporator fan motor. We carry these parts in our service kits for same-day repair.",
+      "You can send inquiries for major brands including LG, Samsung, Whirlpool, Godrej, Haier, Bosch, Voltas Beko, Panasonic, Hitachi, and Kelvinator. Technician familiarity and part availability for your exact model should be confirmed directly before the visit.",
   },
   {
-    question: "Can you refill R134a or R600a fridge gas at my home in Kakinada?",
+    question: "My freezer is cold, but the lower fridge section is warm. What should I check first?",
     answer:
-      "Yes. Our mobile fridge service vans carry nitrogen flushing equipment, vacuum pumps, brazing kits, filter dryers, and genuine R134a and R600a refrigerants to fix leaks and recharge gas right at your doorstep.",
+      "Before requesting a fridge technician in Kakinada, check temperature settings, food blocking air vents, and door closure. If cooling does not return safely, share your brand, model, and symptoms when requesting an inspection.",
   },
   {
-    question: "Which refrigerator brands do you service in Kakinada?",
+    question: "What details should I include when requesting a fridge technician in Kakinada?",
     answer:
-      "We repair all major Indian and international refrigerator brands including LG, Samsung, Whirlpool, Godrej, Haier, Bosch, Voltas Beko, Panasonic, Hitachi, and Kelvinator across Single Door, Double Door, and Side-by-Side models.",
+      "Share your area or landmark in Kakinada, refrigerator type (single-door, double-door, inverter, or side-by-side), brand/model if known, and the symptom (not cooling, water leak, excessive ice, noise, hot side walls, or bad smell). Do not share sensitive personal information.",
   },
 ];

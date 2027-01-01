@@ -108,3 +108,5 @@ Call **+91 98481 51735** or [book a doorstep checkup on WhatsApp](https://wa.me/
 - [FoodSafety.gov: food storage during power outages](https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage)
 
 *These are general external checks, not electrical repair instructions. Follow the appliance manufacturer's manual and use a qualified professional for electrical or internal refrigerator faults.*
+
+*Need help arranging an inspection? Visit our main [fridge repair in Kakinada](/) page to request an independent local technician via WhatsApp or call +91 98481 51735.*

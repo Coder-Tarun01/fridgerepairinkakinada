@@ -35,25 +35,21 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
-/* Lightweight GPU-only smooth text & route transitions */
+/* Progressive enhancement GPU-only transitions (content starts fully visible at opacity: 1) */
 @keyframes hero-text-glide {
   0% {
-    opacity: 0.72;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 8px, 0);
   }
   100% {
-    opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes route-smooth-enter {
   0% {
-    opacity: 0.2;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 8px, 0);
   }
   100% {
-    opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 }
@@ -70,42 +66,43 @@ details > summary::-webkit-details-marker {
 }
 
 .hero-glide-1 {
-  animation: hero-text-glide 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-text-glide 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-glide-2 {
-  animation: hero-text-glide 850ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+  animation: hero-text-glide 650ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
 }
 
 .hero-glide-3 {
-  animation: hero-text-glide 900ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+  animation: hero-text-glide 700ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
 }
 
 .route-smooth-enter {
-  animation: route-smooth-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: route-smooth-enter 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 details[open] > .faq-answer {
-  animation: smooth-accordion-open 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.mobile-drawer-open {
   animation: smooth-accordion-open 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.mobile-drawer-open {
+  animation: smooth-accordion-open 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Initial SSR content is always opacity: 1 so crawlers and slow connections see everything immediately */
 .reveal-section {
-  opacity: 0.15;
-  transform: translate3d(0, 14px, 0);
-  transition:
-    opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section[data-animate="ready"] {
+  transform: translate3d(0, 12px, 0);
 }
 
 .reveal-section[data-visible="true"] {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  will-change: auto;
 }
 
 @keyframes brand-marquee {
@@ -141,7 +138,8 @@ details[open] > .faq-answer {
   .mobile-drawer-open {
     animation: none;
   }
-  .reveal-section {
+  .reveal-section,
+  .reveal-section[data-animate="ready"] {
     opacity: 1;
     transform: none;
     transition: none;

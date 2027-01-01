@@ -28,6 +28,18 @@ export async function generateMetadata({
   }
 
   const path = `/blog/${post.slug}`;
+  const ogImages = post.coverImage
+    ? [
+        {
+          url: post.coverImage.src,
+          width: 1280,
+          height: 720,
+          alt: post.coverImage.alt || post.title,
+        },
+      ]
+    : [SITE_CONFIG.ogImage];
+  const twitterImage = post.coverImage ? post.coverImage.src : SITE_CONFIG.ogImage.url;
+
   return {
     title: post.title,
     description: post.excerpt,
@@ -40,15 +52,18 @@ export async function generateMetadata({
       title: post.title,
       description: post.excerpt,
       publishedTime: post.date,
-      modifiedTime: post.updatedAt ?? post.date,
+      modifiedTime:
+        post.updatedAt && new Date(post.updatedAt) >= new Date(post.date)
+          ? post.updatedAt
+          : post.date,
       authors: [post.author],
-      images: [SITE_CONFIG.ogImage],
+      images: ogImages,
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
-      images: ["/my%20logo.png"],
+      images: [twitterImage],
     },
   };
 }
@@ -67,7 +82,7 @@ export default async function BlogPostPage({
 
   const path = `/blog/${post.slug}`;
   const whatsappUrl = buildWhatsAppUrl(
-    buildServiceBookingMessage(`Doorstep Fridge Checkup (Read: ${post.title})`)
+    buildServiceBookingMessage(`General Fridge Checkup (Guide: ${post.title})`)
   );
 
   return (
@@ -89,11 +104,18 @@ export default async function BlogPostPage({
               className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600"
             >
               <Link
+                href="/"
+                className="text-[#0369A1] transition-colors hover:text-[#0F172A]"
+              >
+                Home
+              </Link>
+              <span aria-hidden="true">/</span>
+              <Link
                 href="/blog"
                 className="inline-flex items-center gap-1 text-[#0369A1] transition-colors hover:text-[#0F172A]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>All Blog Posts</span>
+                <span>Blog</span>
               </Link>
               <span aria-hidden="true">/</span>
               <span className="truncate text-slate-800">{post.category}</span>
@@ -134,10 +156,14 @@ export default async function BlogPostPage({
           <div className="mt-10 rounded-2xl border border-slate-800 bg-[#0F172A] p-6 text-white shadow-sm sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
             <div>
               <h2 className="text-lg font-extrabold tracking-tight sm:text-xl">
-                Need a fridge mechanic in Kakinada?
+                Need a fridge technician in Kakinada?
               </h2>
               <p className="mt-1.5 text-sm text-slate-300">
-                Discuss pricing directly via Call or WhatsApp for a 60-minute doorstep inspection.
+                {SITE_CONFIG.operatorName} connects you with independent local technicians for{" "}
+                <Link href="/" className="font-semibold text-sky-300 underline underline-offset-2">
+                  fridge repair in Kakinada
+                </Link>
+                . Confirm availability and inspection charges directly.
               </p>
             </div>
             <div className="mt-4 flex flex-wrap gap-3 sm:mt-0 sm:shrink-0">
@@ -146,7 +172,7 @@ export default async function BlogPostPage({
                 className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:bg-slate-100"
               >
                 <Phone className="h-4 w-4 text-[#0284C7]" aria-hidden="true" />
-                <span>Call Now</span>
+                <span>Call {SITE_CONFIG.displayPhone}</span>
               </a>
               <a
                 href={whatsappUrl}
@@ -155,7 +181,7 @@ export default async function BlogPostPage({
                 className="inline-flex items-center gap-2 rounded-xl bg-[#15803D] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#166534]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                <span>WhatsApp</span>
+                <span>Send Request on WhatsApp</span>
               </a>
             </div>
           </div>

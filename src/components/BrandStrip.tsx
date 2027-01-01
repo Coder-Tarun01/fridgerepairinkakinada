@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { Wrench } from "lucide-react";
 import { SUPPORTED_BRANDS, SupportedBrand } from "@/data/kakinada";
 import { BrandLogo } from "@/components/BrandLogo";
 
@@ -13,18 +13,18 @@ function BrandCard({ brand }: { brand: SupportedBrand }) {
 export function BrandStrip() {
   return (
     <section
-      aria-label="Supported refrigerator brands"
+      aria-label="Major refrigerator brands"
       className="bg-slate-50 py-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
           <div>
             <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0369A1]">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              Multi-Brand Certified Technicians
+              <Wrench className="h-4 w-4" aria-hidden="true" />
+              Multi-Brand Inquiries Welcome
             </p>
             <h2 className="mt-1 text-xl font-extrabold text-[#0F172A] sm:text-2xl">
-              Specialized Spare Parts &amp; Diagnostics for Every Major Brand
+              Refrigerator Service &amp; Maintenance for Major Brands
             </h2>
           </div>
           <p className="text-xs font-semibold text-slate-600 sm:text-sm">
@@ -58,6 +58,12 @@ export function BrandStrip() {
             </div>
           </div>
         </div>
+
+        <p className="mt-4 text-center text-xs text-slate-600 sm:text-left">
+          Brand names are shown only to indicate common refrigerator types customers request help
+          for. We are an independent online coordinator and not an authorized service center for any
+          brand.
+        </p>
       </div>
     </section>
   );

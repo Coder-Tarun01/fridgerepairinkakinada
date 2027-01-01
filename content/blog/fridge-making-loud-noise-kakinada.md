@@ -88,3 +88,5 @@ You can safely arrange food containers, remove loose objects, confirm temperatur
 ## Manufacturer guidance
 
 For model-specific normal sounds and installation instructions, consult your user manual. General background: [LG refrigerator noise troubleshooting](https://www.lg.com/us/support/help-library/how-to-troubleshoot-unusual-noises-from-your-lg-refrigerator-CT10000021-20155552723566) and [Whirlpool normal refrigerator sounds](https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Product_Assistance/Refrigerator_Normal_Sounds_and_Noises).
+
+*Need help arranging an inspection? Visit our main [fridge repair in Kakinada](/) page to request an independent local technician via WhatsApp or call +91 98481 51735.*

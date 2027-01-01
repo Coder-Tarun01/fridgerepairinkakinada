@@ -119,3 +119,5 @@ No. Do not remove electrical or refrigeration system covers yourself. Clean only
 For Kakinada households, the key is to assess the refrigerator as a whole: measured food temperature, clearance, surrounding heat, door closure and any unusual electrical signs. Warm cabinet panels can be perfectly normal, but continuing excessive heat accompanied by declining cooling is a good reason to arrange professional assessment rather than attempting internal repairs yourself.
 
 Explore the [Kakinada Fridge Care blog](/blog) for more practical, model-aware refrigerator maintenance guides.
+
+*Need help arranging an inspection? Visit our main [fridge repair in Kakinada](/) page to request an independent local technician via WhatsApp or call +91 98481 51735.*

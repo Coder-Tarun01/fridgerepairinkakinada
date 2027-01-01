@@ -94,3 +94,5 @@ If these checks do not restore a consistent seal, Kakinada Fridge Care can inspe
 - [LG India: Checking whether the refrigerator door closes properly](https://www.lg.com/in/support/product-support/troubleshoot/help-library/cs-CT52006627-20153132921752/)
 
 *This guide covers basic external checks only. Do not dismantle hinges, electrical controls or internal refrigeration components. If you notice exposed wiring, burning smells or damaged electrical parts, stop using the appliance and arrange qualified service.*
+
+*Need help arranging an inspection? Visit our main [fridge repair in Kakinada](/) page to request an independent local technician via WhatsApp or call +91 98481 51735.*

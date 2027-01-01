@@ -4,8 +4,6 @@ export interface ServiceCatalogItem {
   shortTitle: string;
   pricingLabel: string;
   badge: string;
-  rating: string;
-  completedCount: string;
   scope: string;
   inclusions: string[];
   href: string;
@@ -13,62 +11,43 @@ export interface ServiceCatalogItem {
   imageAlt: string;
 }
 
+export const GENERAL_CHECKUP_OPTION = {
+  id: "general-fridge-checkup",
+  title: "General Fridge Checkup",
+} as const;
+
 export const SERVICE_CATALOG: ServiceCatalogItem[] = [
   {
-    id: "side-by-side-refrigerator",
-    title: "Side-by-side door Refrigerator checkup",
-    shortTitle: "Side-by-Side Refrigerator",
-    pricingLabel: "Discuss Directly",
-    badge: "4.9★ Rated • 100+ Services Last Month",
-    rating: "4.9",
-    completedCount: "100+ Services Last Month",
-    scope:
-      "Complete cooling diagnosis, inverter compressor check, ice/water dispenser inspection, digital display PCB check, and door seal test. Discuss pricing directly before repair.",
-    inclusions: [
-      "Complete dual-zone cooling & airflow diagnosis",
-      "Inverter compressor & start relay check",
-      "Ice maker & water dispenser valve inspection",
-      "Digital display PCB, damper & door seal test",
-    ],
-    href: "/side-by-side-refrigerator-repair-kakinada",
-    image: "/images/services/side-by-side-refrigerator.jpg",
-    imageAlt: "Technician inspecting a side-by-side refrigerator cooling panel and dispenser",
-  },
-  {
     id: "single-door-refrigerator",
-    title: "Single door Refrigerator checkup",
+    title: "Single Door Refrigerator Checkup",
     shortTitle: "Single Door Refrigerator",
-    pricingLabel: "Discuss Directly",
-    badge: "4.9★ Rated • 1k+ Services Completed",
-    rating: "4.9",
-    completedCount: "1k+ Services Completed",
+    pricingLabel: "Confirm with Technician",
+    badge: "Direct-Cool Models",
     scope:
-      "Direct-cool cooling coil inspection, thermostat & defrost button testing, relay/OLP check, and magnetic gasket inspection. Discuss pricing directly before repair.",
+      "Request an independent local fridge technician in Kakinada for direct-cool cooling coil checks, thermostat and defrost button testing, relay/OLP inspection, and door gasket assessment. Confirm inspection charges and estimates directly.",
     inclusions: [
-      "Direct-cool freezer coil & refrigerant inspection",
-      "Thermostat & manual defrost button testing",
-      "Compressor relay / OLP overload protector check",
-      "Magnetic door rubber gasket & cabinet seal test",
+      "Direct-cool evaporator coil and cooling inspection",
+      "Thermostat and manual defrost button checks",
+      "Compressor relay / overload protector (OLP) testing",
+      "Magnetic door gasket and seal inspection",
     ],
     href: "/single-door-fridge-repair-kakinada",
     image: "/images/services/single-door-refrigerator.jpg",
-    imageAlt: "Technician testing a single door direct-cool refrigerator thermostat and freezer coil",
+    imageAlt: "Technician inspecting a single door direct-cool refrigerator thermostat and freezer coil",
   },
   {
     id: "double-door-non-inverter",
-    title: "Double door (non inverter) Refrigerator checkup",
+    title: "Double Door (Non-Inverter) Refrigerator Checkup",
     shortTitle: "Double Door (Non-Inverter)",
-    pricingLabel: "Discuss Directly",
-    badge: "4.9★ Rated • 1.2k+ Services Done",
-    rating: "4.9",
-    completedCount: "1.2k+ Services Done",
+    pricingLabel: "Confirm with Technician",
+    badge: "Frost-Free Models",
     scope:
-      "Frost-free defrost heater, bimetal thermal fuse, timer check, evaporator fan motor diagnosis, and drain line blockage check. Discuss pricing directly before repair.",
+      "Connect with a local technician for frost-free double-door refrigerator repair in Kakinada—covering defrost heater, bimetal fuse, timer, evaporator fan motor, and drain line checks. Discuss repair pricing before work begins.",
     inclusions: [
-      "Frost-free defrost heater & bimetal thermal fuse test",
-      "Defrost timer & cooling thermostat calibration",
-      "Evaporator fan motor & freezer duct airflow check",
-      "Drain line blockage & water tray leakage check",
+      "Defrost heater and bimetal thermal fuse testing",
+      "Defrost timer and cooling thermostat checks",
+      "Evaporator fan motor and freezer duct airflow review",
+      "Drain line blockage and water tray inspection",
     ],
     href: "/double-door-fridge-repair-kakinada",
     image: "/images/services/double-door-non-inverter.jpg",
@@ -76,23 +55,39 @@ export const SERVICE_CATALOG: ServiceCatalogItem[] = [
   },
   {
     id: "double-door-inverter",
-    title: "Double door (inverter) refrigerator checkup",
+    title: "Double Door (Inverter) Refrigerator Checkup",
     shortTitle: "Double Door (Inverter)",
-    pricingLabel: "Discuss Directly",
-    badge: "4.9★ Rated • 800+ Services Done",
-    rating: "4.9",
-    completedCount: "800+ Services Done",
+    pricingLabel: "Confirm with Technician",
+    badge: "Inverter Models",
     scope:
-      "Variable-speed inverter compressor testing, main inverter PCB & sensor diagnostics, damper control check, and R600a refrigerant pressure check. Discuss pricing directly before repair.",
+      "Request refrigerator service in Kakinada for variable-speed inverter double-door models, including compressor testing, main PCB and sensor diagnostics, damper airflow checks, and refrigerant leak inspection.",
     inclusions: [
-      "Variable-speed inverter compressor RPM & load test",
-      "Main inverter PCB, thermistor & NTC sensor diagnostics",
-      "Convertible damper control & multi-airflow check",
-      "R600a eco-refrigerant pressure & leak check",
+      "Variable-speed inverter compressor and load checks",
+      "Main inverter PCB, thermistor, and NTC sensor diagnostics",
+      "Air damper control and multi-airflow inspection",
+      "Refrigerant pressure and leak assessment",
     ],
     href: "/double-door-fridge-repair-kakinada",
     image: "/images/services/double-door-inverter.jpg",
     imageAlt: "Technician testing an inverter double door refrigerator compressor with a digital clamp meter",
+  },
+  {
+    id: "side-by-side-refrigerator",
+    title: "Side-by-Side Refrigerator Checkup",
+    shortTitle: "Side-by-Side Refrigerator",
+    pricingLabel: "Confirm with Technician",
+    badge: "Side-by-Side Models",
+    scope:
+      "Request a fridge technician in Kakinada for dual-zone cooling diagnostics, inverter compressor checks, ice/water dispenser inspection, digital display PCB checks, and door alignment assessment.",
+    inclusions: [
+      "Dual-zone cooling and airflow diagnostics",
+      "Inverter compressor and start relay inspection",
+      "Ice maker and water dispenser valve checks",
+      "Digital display PCB, damper, and door seal review",
+    ],
+    href: "/side-by-side-refrigerator-repair-kakinada",
+    image: "/images/services/side-by-side-refrigerator.jpg",
+    imageAlt: "Technician inspecting a side-by-side refrigerator cooling panel and dispenser",
   },
 ];
 
@@ -105,52 +100,60 @@ export interface RateCardItem {
 
 export const TRANSPARENT_RATE_CARD: RateCardItem[] = [
   {
-    service: "Doorstep Fridge Visit & Fault Diagnosis (All Refrigerator Types)",
-    details: "Full multi-point fridge inspection at your home all over Kakinada with direct consultation.",
-    estimate: "Discuss Directly",
-    tag: "Doorstep Visit",
+    service: "Doorstep Fridge Checkup & Fault Diagnosis",
+    details:
+      "Inspection request for single-door, double-door, or side-by-side refrigerators across Kakinada. Confirm inspection fee directly with the technician.",
+    estimate: "Confirm on Call/WhatsApp",
+    tag: "Inspection",
   },
   {
-    service: "Cooling Failure / Thermostat & Relay OLP Repair",
-    details: "Fixes compressor tripping, weak cooling, or clicking sounds on single & double door fridges.",
-    estimate: "Discuss Directly",
-    tag: "Most Common",
+    service: "Cooling Loss / Thermostat & Relay OLP Check",
+    details:
+      "For compressor clicking, weak cooling, or non-starting units. Estimate depends on model and faulty component.",
+    estimate: "Confirm after Checkup",
+    tag: "Common Fault",
   },
   {
-    service: "R134a / R600a Gas Charging + Vacuum & Filter Dryer",
-    details: "Nitrogen flush, leak brazing, deep vacuuming, anti-moisture dryer & OEM refrigerant refill.",
-    estimate: "Discuss Directly",
-    tag: "Gas & Leak Fix",
+    service: "Refrigerant Leak Check & Gas Charging (R134a / R600a)",
+    details:
+      "Leak testing, line work, vacuuming, and refrigerant refilling only after proper diagnosis confirms gas loss.",
+    estimate: "Confirm after Checkup",
+    tag: "Gas & Leak",
   },
   {
     service: "Freezer Ice Buildup / Defrost Heater, Timer & Bimetal",
-    details: "Resolves frost-free double door freezer icing while bottom fridge stays warm.",
-    estimate: "Discuss Directly",
-    tag: "Double Door Fix",
+    details:
+      "Diagnostic and part replacement requests when a frost-free freezer stays icy while the lower section warms up.",
+    estimate: "Confirm after Checkup",
+    tag: "Double Door",
   },
   {
-    service: "Water Leakage & Drain Line Flushing",
-    details: "Clears frozen defrost drain pipe, cleans evaporation tray, and fixes inside-fridge water pooling.",
-    estimate: "Discuss Directly",
-    tag: "Same-Day Fix",
+    service: "Water Leakage & Drain Line Cleaning",
+    details:
+      "Addresses blocked defrost drains, overflow trays, or inside-fridge water pooling reported by households.",
+    estimate: "Confirm after Checkup",
+    tag: "Maintenance",
   },
   {
-    service: "Inverter PCB, Main Board & Sensor Diagnostics/Repair",
-    details: "Component-level inverter board repair or genuine OEM PCB & NTC sensor replacement.",
-    estimate: "Discuss Directly",
-    tag: "Inverter Specialist",
+    service: "Inverter PCB, Main Board & Sensor Diagnostics",
+    details:
+      "Assessment of blinking error codes, voltage-related faults, or sensor issues; repair or part replacement quoted after inspection.",
+    estimate: "Confirm after Checkup",
+    tag: "Inverter",
   },
   {
-    service: "Magnetic Door Rubber Gasket Replacement",
-    details: "Stops cold air loss, heavy condensation, and compressor over-running with exact-fit gaskets.",
-    estimate: "Discuss Directly",
-    tag: "Energy Saver",
+    service: "Magnetic Door Rubber Gasket Inspection & Replacement",
+    details:
+      "Helps reduce warm air leaks and excess condensation. Replacement requires matching your exact brand and model.",
+    estimate: "Confirm after Checkup",
+    tag: "Door Seal",
   },
   {
-    service: "Side-by-Side Ice Maker, Dispenser & Damper Repair",
-    details: "Fixes water dispenser valves, frozen ice chutes, dual-cooling dampers, and digital display faults.",
-    estimate: "Discuss Directly",
-    tag: "Side-by-Side Care",
+    service: "Side-by-Side Ice Maker, Dispenser & Damper Service",
+    details:
+      "Inspection for water dispenser valves, frozen ice chutes, airflow dampers, and front display errors.",
+    estimate: "Confirm after Checkup",
+    tag: "Side-by-Side",
   },
 ];
 
@@ -158,41 +161,41 @@ export const COMMON_ISSUES = [
   {
     title: "Cooling Failure",
     description:
-      "Fridge light turns on but neither freezer nor lower compartment cools due to relay, thermostat, or gas loss.",
+      "Light turns on but neither compartment cools—possible relay, thermostat, fan, sensor, or refrigerant issue requiring diagnosis.",
   },
   {
-    title: "R134a / R600a Gas Charging",
+    title: "R134a / R600a Leak & Gas Check",
     description:
-      "Precision leak detection, vacuum purging, anti-moisture filter replacement, and calibrated refrigerant refilling.",
+      "Refrigerant work should follow proper leak detection and pressure testing by a qualified technician.",
   },
   {
     title: "Freezer Ice Buildup",
     description:
-      "Thick ice choking the freezer vents while the lower fridge section stays warm—fixed via defrost heater, bimetal, or fan repair.",
+      "Heavy frost blocking freezer vents while the fresh-food section stays warm often points to defrost or fan faults.",
   },
   {
     title: "Water Leakage",
     description:
-      "Water pooling under vegetable crisper or leaking onto your kitchen floor caused by blocked defrost drains or cracked trays.",
+      "Water under the crisper drawer or on the floor caused by clogged drains, condensation, or tray/door-seal issues.",
   },
   {
     title: "Compressor Relay & OLP",
     description:
-      "Frequent clicking noises, tripping, or warm compressor body resolved quickly with genuine PTC relay & overload protectors.",
+      "Repeated clicking noises or tripping can indicate a weak relay, overload protector, or power/voltage problem.",
   },
   {
-    title: "Inverter PCB Repair",
+    title: "Inverter PCB Faults",
     description:
-      "Flashing error codes, voltage fluctuation damage, and variable-speed compressor communication faults repaired at chip level.",
+      "Error lights, power-cut damage, or compressor communication issues checked safely before any board replacement.",
   },
   {
-    title: "Door Rubber Gasket",
+    title: "Door Rubber Gasket Wear",
     description:
-      "Torn or hardened magnetic door seals replaced so cold air stays locked inside and electricity bills drop immediately.",
+      "Loose, dirty, or torn door seals allow humid air inside and make the refrigerator run longer than normal.",
   },
   {
-    title: "Ice Maker & Dispenser Faults",
+    title: "Ice Maker & Dispenser Issues",
     description:
-      "Side-by-side ice maker jams, water dispenser valve blockages, and motorized damper airflow issues fixed at home.",
+      "Blocked water lines, inlet valve faults, or damper airflow issues in side-by-side refrigerators.",
   },
 ];

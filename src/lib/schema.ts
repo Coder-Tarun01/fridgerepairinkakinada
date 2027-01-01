@@ -1,13 +1,15 @@
 import { SITE_CONFIG } from "@/config/site";
 import { FAQItem } from "@/data/kakinada";
 import { SERVICE_CATALOG, ServiceCatalogItem } from "@/data/services";
+import type { BlogCoverImage } from "@/lib/blog-shared";
 
-export function buildLocalBusinessSchema() {
+export function buildOrganizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "@id": `${SITE_CONFIG.domain}/#business`,
-    name: SITE_CONFIG.brandName,
+    "@type": "Organization",
+    "@id": `${SITE_CONFIG.domain}/#organization`,
+    name: SITE_CONFIG.fullBrandLabel,
+    alternateName: SITE_CONFIG.brandName,
     url: SITE_CONFIG.domain,
     logo: {
       "@type": "ImageObject",
@@ -15,44 +17,41 @@ export function buildLocalBusinessSchema() {
       width: 1536,
       height: 1024,
     },
-    image: SITE_CONFIG.logoUrl,
+    image: `${SITE_CONFIG.domain}${SITE_CONFIG.ogImage.url}`,
+    description: SITE_CONFIG.disclosureLong,
     telephone: SITE_CONFIG.schemaTelephone,
-    currenciesAccepted: "INR",
-    paymentAccepted: "Cash, UPI, Card",
-    openingHours: "Mo-Su 07:00-22:00",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Kakinada",
-      addressRegion: "Andhra Pradesh",
-      addressCountry: "IN",
-    },
     areaServed: {
       "@type": "City",
-      name: "Kakinada",
+      name: SITE_CONFIG.city,
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: SITE_CONFIG.ratingValue,
-      reviewCount: SITE_CONFIG.reviewCountNumeric,
-      bestRating: "5",
-      worstRating: "1",
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: SITE_CONFIG.schemaTelephone,
+      contactType: "customer service",
+      areaServed: {
+        "@type": "City",
+        name: SITE_CONFIG.city,
+      },
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Kakinada Fridge Repair & Checkup Catalog",
+      name: "Kakinada Fridge Service & Checkup Requests",
       itemListElement: SERVICE_CATALOG.map((service) => ({
         "@type": "Offer",
         url: `${SITE_CONFIG.domain}${service.href}`,
-        description: "Discuss directly for doorstep inspection and repair quote",
-        availability: "https://schema.org/InStock",
+        description:
+          "Request an independent local technician; confirm availability and charges directly.",
         itemOffered: {
           "@type": "Service",
           name: service.title,
           description: service.scope,
           image: `${SITE_CONFIG.domain}${service.image}`,
-          areaServed: "Kakinada",
+          areaServed: {
+            "@type": "City",
+            name: SITE_CONFIG.city,
+          },
           provider: {
-            "@id": `${SITE_CONFIG.domain}/#business`,
+            "@id": `${SITE_CONFIG.domain}/#organization`,
           },
         },
       })),
@@ -92,11 +91,12 @@ export function buildServicePageSchema(
     serviceType: items.map((item) => item.title).join(", "),
     areaServed: {
       "@type": "City",
-      name: "Kakinada",
+      name: SITE_CONFIG.city,
     },
     provider: {
-      "@type": "HomeAndConstructionBusiness",
-      name: SITE_CONFIG.brandName,
+      "@type": "Organization",
+      "@id": `${SITE_CONFIG.domain}/#organization`,
+      name: SITE_CONFIG.fullBrandLabel,
       telephone: SITE_CONFIG.schemaTelephone,
       url: SITE_CONFIG.domain,
       logo: SITE_CONFIG.logoUrl,
@@ -104,8 +104,8 @@ export function buildServicePageSchema(
     offers: items.map((item) => ({
       "@type": "Offer",
       name: item.title,
-      description: "Discuss directly for doorstep inspection and repair quote",
-      availability: "https://schema.org/InStock",
+      description:
+        "Confirm availability, inspection charges, parts, and any warranty directly with the assigned independent technician.",
       url: `${SITE_CONFIG.domain}${pagePath}`,
     })),
   };
@@ -132,18 +132,31 @@ export function buildBlogPostSchema(
     date: string;
     updatedAt?: string;
     category: string;
+    coverImage?: BlogCoverImage;
   },
   path: string
 ) {
+  const imageUrl = post.coverImage
+    ? post.coverImage.src.startsWith("http")
+      ? post.coverImage.src
+      : `${SITE_CONFIG.domain}${post.coverImage.src}`
+    : `${SITE_CONFIG.domain}${SITE_CONFIG.ogImage.url}`;
+
+  const datePublished = post.date;
+  const dateModified =
+    post.updatedAt && new Date(post.updatedAt) >= new Date(post.date)
+      ? post.updatedAt
+      : post.date;
+
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    datePublished: post.date,
-    dateModified: post.updatedAt ?? post.date,
+    datePublished,
+    dateModified,
     articleSection: post.category,
-    image: SITE_CONFIG.logoUrl,
+    image: imageUrl,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `${SITE_CONFIG.domain}${path}`,
@@ -154,7 +167,8 @@ export function buildBlogPostSchema(
     },
     publisher: {
       "@type": "Organization",
-      name: SITE_CONFIG.brandName,
+      name: SITE_CONFIG.fullBrandLabel,
+      url: SITE_CONFIG.domain,
       logo: {
         "@type": "ImageObject",
         url: SITE_CONFIG.logoUrl,

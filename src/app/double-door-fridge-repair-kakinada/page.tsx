@@ -10,25 +10,18 @@ const PATH = "/double-door-fridge-repair-kakinada";
 const nonInverter = SERVICE_CATALOG.find((s) => s.id === "double-door-non-inverter")!;
 const inverter = SERVICE_CATALOG.find((s) => s.id === "double-door-inverter")!;
 
-const PAGE_TITLE =
-  "Double Door Inverter & Non-Inverter Fridge Repair in Kakinada";
+const PAGE_TITLE = "Double Door Fridge Repair in Kakinada | Inverter & Frost-Free";
 const PAGE_DESCRIPTION =
-  "Certified Double Door Fridge Repair in Kakinada for both Inverter & Non-Inverter refrigerators. Defrost heater, bimetal, timer, fan motor, inverter PCB & R600a gas check. Discuss pricing directly via Call or WhatsApp.";
+  "Request double-door refrigerator repair in Kakinada for inverter and non-inverter frost-free models. Defrost, fan, PCB & cooling checks via WhatsApp.";
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
+  title: { absolute: `${PAGE_TITLE} | Kakinada Fridge Care` },
   description: PAGE_DESCRIPTION,
-  keywords: [
-    "Double Door Inverter Refrigerator Repair Kakinada",
-    "Double Door Fridge Repair Kakinada",
-    "Frost Free Refrigerator Repair Kakinada",
-    "Double door non inverter Refrigerator checkup Kakinada",
-    "Fridge Repair in Kakinada",
-  ],
   alternates: {
     canonical: PATH,
   },
   openGraph: {
+    type: "website",
     url: PATH,
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
@@ -48,51 +41,57 @@ export const metadata: Metadata = {
       SITE_CONFIG.ogImage,
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [inverter.image],
+  },
 };
 
 const DOUBLE_DOOR_ISSUES: ServiceIssueDetail[] = [
   {
-    symptom: "Freezer Cooling Normally, But Bottom Fridge Section Warm",
-    cause: "Failed defrost heater, blown bimetal thermal fuse, stuck defrost timer, or evaporator fan failure choking air ducts with ice.",
-    fix: "Full defrost circuit testing and replacement of heater, bimetal, timer, or fan motor.",
+    symptom: "Freezer Cold, Lower Fridge Compartment Warm",
+    cause: "Possible blocked air vent, frost buildup, defrost heater/bimetal/timer fault, or evaporator fan issue.",
+    fix: "Inspect airflow, defrost circuit components, and fan motor before recommending any part replacement.",
   },
   {
-    symptom: "Inverter Fridge Not Starting or Showing PCB Error Light",
-    cause: "Voltage spike damaging inverter driver PCB, faulty NTC thermistor, or locked variable-speed compressor.",
-    fix: "Digital inverter PCB diagnostics, sensor replacement, and compressor load testing.",
+    symptom: "Inverter Fridge Not Starting or Showing Error Lights",
+    cause: "Voltage surge impact on the main inverter PCB, faulty NTC sensor, or compressor fault.",
+    fix: "Power supply, sensor, inverter PCB, and compressor diagnostics confirmed with the technician.",
   },
   {
     symptom: "Water Leaking Inside Bottom Shelf or Floor",
-    cause: "Ice plug blocking the frost-free defrost drain funnel at the back of the evaporator.",
-    fix: "Steam/warm-water drain line flushing and drain heater inspection.",
+    cause: "Blocked defrost drain funnel, condensation, or door-seal air entry.",
+    fix: "Drain line and evaporation tray inspection and cleaning.",
   },
   {
-    symptom: "Weak Cooling After 3–5 Years of Use",
-    cause: "Slow refrigerant micro-leak in condenser or capillary blockage reducing cooling capacity.",
-    fix: "Nitrogen pressure leak check, brazing, vacuuming, and calibrated R600a / R134a charging.",
+    symptom: "Weak Cooling Over Time",
+    cause: "Dirty condenser coils, airflow restriction, fan wear, or possible refrigerant micro-leak.",
+    fix: "Rule out maintenance causes first; pressure/leak testing required before any refrigerant work.",
   },
 ];
 
 const DOUBLE_DOOR_FAQS: FAQItem[] = [
   {
-    question: "How do I know whether to book Inverter or Non-Inverter Double Door checkup?",
+    question: "Should I select Inverter or Non-Inverter double-door service?",
     answer:
-      "Check the sticker on the front door—if it mentions 'Digital Inverter', 'Inverter Linear', or 'Smart Inverter', choose Inverter; otherwise choose Non-Inverter. Our technician tests both types and you can discuss pricing directly via Call or WhatsApp.",
+      "Check the label on the refrigerator door—models marked 'Digital Inverter', 'Smart Inverter', or 'Inverter Linear' are inverter units. If you are unsure, select General Fridge Checkup and share a photo or model number on WhatsApp.",
   },
   {
-    question: "Why is my double door freezer icy while the lower compartment stays warm?",
+    question: "Why is my double-door freezer cold while the bottom stays warm?",
     answer:
-      "In frost-free double door fridges, automatic defrost cycles melt coil ice every 8–12 hours. When the defrost heater, bimetal thermal fuse, defrost timer, or cooling fan fails, ice blocks the airflow vent going down to the fresh-food section.",
+      "In frost-free models, a failed defrost heater, bimetal fuse, timer, damper, or evaporator fan can allow ice to block airflow to the fresh-food compartment. Check for blocked vents first, then request an inspection if temperatures remain warm.",
   },
   {
-    question: "Can you repair Double Door Inverter PCB boards in Kakinada?",
+    question: "Can I ask about inverter PCB and sensor diagnostics in Kakinada?",
     answer:
-      "Yes. We diagnose main inverter PCBs, NTC temperature sensors, and variable-speed compressors using clamp meters and OEM test rigs—offering both component-level repair and genuine board replacement.",
+      "Yes. Share the brand, model number, and blinking error code/pattern when sending your WhatsApp inquiry so we can connect you with an independent technician familiar with inverter refrigerators.",
   },
   {
-    question: "How do I get the R600a gas charging quote after the checkup?",
+    question: "Who confirms charges, spare parts, and warranty?",
     answer:
-      "Depending on leak location and fridge capacity, our technician inspects the unit and discusses the exact vacuuming, filter dryer replacement, and R600a refrigerant charging quote directly with you before starting work.",
+      "Inti Tarun Services is an online coordinator with no physical shop. Inspection fees, repair estimates, parts availability, and any warranty terms are confirmed directly with the assigned independent technician.",
   },
 ];
 
@@ -116,22 +115,45 @@ export default function DoubleDoorPage() {
       />
       <ServicePageTemplate
         breadcrumbLabel="Double Door Fridge Repair"
-        h1="Double Door Inverter & Non-Inverter Fridge Repair in Kakinada"
-        heroSummary="Specialized frost-free double door refrigerator service in Kakinada covering both Non-Inverter (defrost heater, bimetal, timer, fan motor) and Inverter (main PCB, sensors, R600a compressor) models—discuss pricing directly."
+        h1="Double Door Fridge Repair in Kakinada (Inverter & Non-Inverter)"
+        heroSummary="Connect with independent local technicians for frost-free double-door refrigerator repair and maintenance in Kakinada—covering both conventional non-inverter and variable-speed inverter models."
         services={[nonInverter, inverter]}
         defaultServiceId={inverter.id}
-        checklistTitle="Double Door Checkup Categories"
+        checklistTitle="Double-Door Checkup Categories"
         checklistItems={[
-          "Frost-free defrost heater, bimetal thermal fuse & defrost timer inspection",
-          "Evaporator fan motor speed & multi-duct airflow verification",
-          "Inverter compressor frequency, main PCB & NTC thermistor diagnostics",
-          "Convertible damper control & R600a / R134a refrigerant pressure test",
-          "Defrost drain line clearing to stop inside water leakage",
+          "Frost-free defrost heater, bimetal thermal fuse, and timer checks",
+          "Evaporator fan motor and multi-duct airflow inspection",
+          "Inverter compressor, main PCB, and NTC sensor diagnostics",
+          "Convertible damper control and refrigerant pressure assessment",
+          "Defrost drain line inspection to investigate inside water leaks",
         ]}
-        issuesTitle="Double Door Refrigerator Problems We Fix"
+        issuesTitle="Common Double-Door Refrigerator Symptoms"
         issues={DOUBLE_DOOR_ISSUES}
         faqs={DOUBLE_DOOR_FAQS}
-        faqTitle="Double Door Refrigerator Repair FAQs — Kakinada"
+        faqTitle="Double-Door Fridge Repair FAQs — Kakinada"
+        relatedServices={[
+          {
+            label: "Single Door Fridge Repair in Kakinada",
+            href: "/single-door-fridge-repair-kakinada",
+            description: "Direct-cool thermostat, relay/OLP, and excess ice checks.",
+          },
+          {
+            label: "Side-by-Side Refrigerator Repair in Kakinada",
+            href: "/side-by-side-refrigerator-repair-kakinada",
+            description: "Dual-zone cooling, dispenser, and digital display diagnostics.",
+          },
+          {
+            label: "All Fridge Repair Services (Home)",
+            href: "/",
+            description: "Overview of fridge repair in Kakinada and troubleshooting guides.",
+          },
+        ]}
+        relatedGuideSlugs={[
+          "freezer-cold-fridge-warm-kakinada-double-door",
+          "fridge-keeps-running-kakinada",
+          "fridge-freezing-food-kakinada-excess-cooling",
+          "fridge-water-leakage-kakinada-causes-fixes",
+        ]}
       />
     </>
   );

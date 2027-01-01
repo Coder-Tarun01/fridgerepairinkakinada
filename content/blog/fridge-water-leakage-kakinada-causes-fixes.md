@@ -80,3 +80,5 @@ Kakinada Fridge Care offers multi-brand doorstep inspection across Kakinada for 
 If your refrigerator has also stopped cooling properly, read our [guide to seven fridge cooling checks for Kakinada homes](/blog/why-is-my-fridge-not-cooling-kakinada-guide).
 
 *Further manufacturer troubleshooting guidance: [Samsung India refrigerator water leakage](https://www.samsung.com/in/support/home-appliances/water-leakage-in-refrigerator/) and [LG refrigerator water leak troubleshooting](https://www.lg.com/us/support/help-library/lg-refrigerator-troubleshooting-water-leaks--20154713218472).*
+
+*Need help arranging an inspection? Visit our main [fridge repair in Kakinada](/) page to request an independent local technician via WhatsApp or call +91 98481 51735.*

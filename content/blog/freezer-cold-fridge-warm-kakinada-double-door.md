@@ -68,3 +68,5 @@ Defrosting can temporarily clear ice blocking airflow, but if an automatic defro
 Yes. Visit our [contact page](/contact) to discuss the model and symptom, request an available doorstep appointment and confirm the estimate before repairs.
 
 Call +91 98481 51735 or [book on WhatsApp](https://wa.me/919848151735?text=Hello%20Kakinada%20Fridge%20Care%2C%20my%20freezer%20is%20cold%20but%20the%20lower%20fridge%20section%20is%20warm.%20Please%20share%20an%20available%20doorstep%20inspection%20slot.).
+
+*Need help arranging an inspection? Visit our main [fridge repair in Kakinada](/) page to request an independent local technician via WhatsApp or call +91 98481 51735.*

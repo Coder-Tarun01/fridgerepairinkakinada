@@ -1,35 +1,44 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, Calendar, Clock, Phone } from "lucide-react";
 import { SITE_CONFIG, buildServiceBookingMessage, buildWhatsAppUrl } from "@/config/site";
+import { GENERAL_CHECKUP_OPTION } from "@/data/services";
 import { formatBlogDate, getAllPosts } from "@/lib/blog";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 const PATH = "/blog";
-const PAGE_TITLE = "Fridge Repair Blog & Care Guides | Kakinada Fridge Care";
+const PAGE_TITLE = "Fridge Repair Blog & Maintenance Guides | Kakinada Fridge Care";
 const PAGE_DESCRIPTION =
-  "Practical refrigerator troubleshooting guides, inverter fridge tips, cooling fixes, and maintenance advice for homes in Kakinada.";
+  "Practical refrigerator troubleshooting guides, maintenance tips, cooling checks, and odour fixes for homes in Kakinada.";
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
+  title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
   alternates: {
     canonical: PATH,
   },
   openGraph: {
+    type: "website",
     url: PATH,
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     images: [SITE_CONFIG.ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [SITE_CONFIG.ogImage.url],
   },
 };
 
 export default function BlogIndexPage() {
   const posts = getAllPosts();
   const whatsappUrl = buildWhatsAppUrl(
-    buildServiceBookingMessage("Doorstep Fridge Checkup")
+    buildServiceBookingMessage(GENERAL_CHECKUP_OPTION.title)
   );
 
   return (
@@ -52,7 +61,7 @@ export default function BlogIndexPage() {
               className="inline-flex items-center gap-1 text-[#0369A1] transition-colors hover:text-[#0F172A]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Home</span>
+              <span>Fridge Repair in Kakinada</span>
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-slate-800">Blog</span>
@@ -67,8 +76,9 @@ export default function BlogIndexPage() {
               Kakinada Fridge Repair Blog
             </h1>
             <p className="hero-glide-2 mt-4 text-base leading-relaxed text-slate-700">
-              Helpful tips on diagnosing cooling loss, ice buildup, gas refilling, and PCB issues
-              for Single Door, Double Door, and Side-by-Side refrigerators.
+              Helpful refrigerator maintenance and troubleshooting guides covering cooling loss, bad
+              odours, continuous running, hot side walls, ice buildup, noise, and water leaks for
+              Kakinada homes.
             </p>
           </div>
         </div>
@@ -89,27 +99,44 @@ export default function BlogIndexPage() {
               {posts.map((post) => (
                 <article
                   key={post.slug}
-                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-all duration-300 hover:border-sky-300 hover:shadow-md"
+                  className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all duration-300 hover:border-sky-300 hover:shadow-md"
                 >
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                      <span className="rounded-full bg-sky-50 px-2.5 py-1 text-[#0369A1]">
-                        {post.category}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-slate-500">
-                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{post.readingTimeMinutes} min read</span>
-                      </span>
+                    {post.coverImage ? (
+                      <Link href={`/blog/${post.slug}`} className="block overflow-hidden bg-slate-100">
+                        <div className="relative aspect-video w-full">
+                          <Image
+                            src={post.coverImage.src}
+                            alt={post.coverImage.alt || post.title}
+                            width={1280}
+                            height={720}
+                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                          />
+                        </div>
+                      </Link>
+                    ) : null}
+
+                    <div className="p-6 pb-0">
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                        <span className="rounded-full bg-sky-50 px-2.5 py-1 text-[#0369A1]">
+                          {post.category}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-slate-500">
+                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{post.readingTimeMinutes} min read</span>
+                        </span>
+                      </div>
+
+                      <h2 className="mt-4 text-xl font-extrabold leading-snug tracking-tight text-[#0F172A] transition-colors group-hover:text-[#0369A1]">
+                        <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                      </h2>
+
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600">{post.excerpt}</p>
                     </div>
-
-                    <h2 className="mt-4 text-xl font-extrabold leading-snug tracking-tight text-[#0F172A] transition-colors group-hover:text-[#0369A1]">
-                      <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                    </h2>
-
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600">{post.excerpt}</p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-semibold text-slate-600">
+                  <div className="mt-6 flex items-center justify-between border-t border-slate-100 p-6 pt-4 text-xs font-semibold text-slate-600">
                     <span className="inline-flex items-center gap-1.5">
                       <Calendar className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
                       <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
@@ -133,7 +160,8 @@ export default function BlogIndexPage() {
                 Still facing a refrigerator cooling problem?
               </h2>
               <p className="mt-2 text-sm text-slate-300">
-                Book a certified doorstep technician anywhere in Kakinada within 60 minutes.
+                Request an independent local fridge technician in Kakinada via WhatsApp or call{" "}
+                {SITE_CONFIG.displayPhone}.
               </p>
             </div>
             <div className="mt-5 flex flex-wrap gap-3 sm:mt-0 sm:shrink-0">
@@ -142,7 +170,7 @@ export default function BlogIndexPage() {
                 className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:bg-slate-100"
               >
                 <Phone className="h-4 w-4 text-[#0284C7]" aria-hidden="true" />
-                <span>Call Now</span>
+                <span>Call {SITE_CONFIG.displayPhone}</span>
               </a>
               <a
                 href={whatsappUrl}
@@ -151,7 +179,7 @@ export default function BlogIndexPage() {
                 className="inline-flex items-center gap-2 rounded-xl bg-[#15803D] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#166534]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                <span>WhatsApp</span>
+                <span>Send Request on WhatsApp</span>
               </a>
             </div>
           </div>

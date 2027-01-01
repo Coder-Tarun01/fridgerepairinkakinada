@@ -107,3 +107,5 @@ Treat electrical warning signs such as smoke, burning smells, sparks or repeated
 ## Final Takeaway
 
 Long compressor running time is not always a fault, particularly for inverter models. Start by checking temperature rather than guessing from the sound. Then inspect the cooling settings, food load, door closure and ventilation. If cooling remains poor or unusual warning signs occur, arrange a professional review rather than attempting electrical or refrigerant repairs yourself.
+
+*Need help arranging an inspection? Visit our main [fridge repair in Kakinada](/) page to request an independent local technician via WhatsApp or call +91 98481 51735.*

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BlogAdminClient } from "@/components/BlogAdminClient";
 
 export const metadata: Metadata = {
-  title: "Blog Admin | Kakinada Fridge Care",
+  title: { absolute: "Blog Admin | Kakinada Fridge Care" },
   robots: {
     index: false,
     follow: false,
